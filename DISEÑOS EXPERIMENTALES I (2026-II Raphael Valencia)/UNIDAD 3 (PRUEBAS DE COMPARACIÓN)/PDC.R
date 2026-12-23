@@ -1,0 +1,5 @@
+library(dplyr)
+CB = datos %>% filter(vitamina == "B" | vitamina == "C")
+library(rstatix)
+install.packages("rstatix")
+datos %>% pairwise_t_test(peso ~ vitamina, pool.sd = TRUE, p.adjust.method = "none", alternative = "g")
