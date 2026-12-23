@@ -1,0 +1,72 @@
+#Bootstrap de observaciones
+boot1<-function(datos,B,y,nivel){
+  alfa<-1-nivel
+  datos<-as.matrix(datos)
+  n<-nrow(datos)
+  p<-ncol(datos)
+  betas<-matrix(0,B,p)
+  for(i in 1:B){
+    indices<-sample(1:n,n,T)
+     betas[i,]<-lm(datos[indices,y]~datos[indices,-y])$coef
+  }
+  modelo<-apply(betas,2,mean)
+  eebetas<-apply(betas,2,sd)
+  LI<-apply(betas,2,quantile,alfa/2)
+  LS<-apply(betas,2,quantile,1-alfa/2)
+  IC<-cbind(LI,LS)
+  return(list(betas=betas,modelo=modelo,ee=eebetas,IC=IC))
+}
+
+
+
+#Bootstrap de residuos
+boot2<-function(datos,B,y){
+  datos<-as.matrix(datos)
+  n<-nrow(datos)
+  p<-ncol(datos)
+  betas<-matrix(0,B,p)
+  modelo<-lm(datos[,y]~datos[,-y])
+  resi<-modelo$resi
+  esti<-modelo$fit
+  for(i in 1:B){
+    betas[i,]<-lm(esti+sample(resi,n,T)~datos[,-y])$coef
+  }
+  betasboot<-apply(betas,2,mean)
+  eebetasboot<-apply(betas,2,sd)
+  return(list(betas=betas,coefi=betasboot,ee=eebetasboot))
+}
+
+
+set.seed(23)
+r<-5000
+APE<-c()
+parte<-round(0.7*n)
+for(i in 1:r){
+indices<-sample(1:n,parte)
+me<-Caso10[indices,]
+mp<-Caso10[-indices,]
+modeloe<-lm(Y~.,data=me)
+yest<-predict(modeloe,data.frame(mp[,-1]))
+resi<-mp$Y-yest
+APE[i]<-sum(resi^2)/(n-parte)
+}
+mean(APE)
+
+
+PRESS<-function(datos,y){
+  datos<-as.matrix(datos)
+  n<-nrow(datos)
+  ei<-c()
+  for(i in 1:n){
+    modelopress<-lm(datos[-i,y]~datos[-i,-y])
+    estimado<-sum(modelopress$coef*c(1,datos[i,-y]))
+    ei[i]<-datos[i,y]-estimado
+  }
+  pres<-sum(ei^2)/n
+  return(pres)
+}
+
+PRESS(Caso2,1)
+
+
+

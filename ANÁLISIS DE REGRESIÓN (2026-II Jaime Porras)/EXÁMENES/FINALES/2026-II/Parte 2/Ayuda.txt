@@ -1,0 +1,82 @@
+boot1<-function(datos,B,y){
+
+  datos<-as.matrix(datos)
+
+  n<-nrow(datos)
+
+  p<-ncol(datos)
+
+  betas<-matrix(0,B,p)
+
+  for(i in 1:B){
+
+    indices<-sample(1:n,n,T)
+
+    betas[i,]<-lm(datos[indices,y]~datos[indices,-y])$coef
+
+  }
+
+  modelo<-apply(betas,2,mean)
+
+  eebetas<-apply(betas,2,sd)
+
+  return(list(modelo=modelo,ee=eebetas))
+
+}
+
+
+
+boot2<-function(datos,B,y){
+
+  datos<-as.matrix(datos)
+
+  n<-nrow(datos)
+
+  p<-ncol(datos)
+
+  betas<-matrix(0,B,p)
+
+  modelo<-lm(datos[,y]~datos[,-y])
+
+  resi<-modelo$resi
+
+  esti<-modelo$fit
+
+  for(i in 1:B){
+
+    betas[i,]<-lm(esti+sample(resi,n,T)~datos[,-y])$coef
+
+  }
+
+  betasboot<-apply(betas,2,mean)
+
+  eebetasboot<-apply(betas,2,sd)
+
+  return(list(coefi=betasboot,ee=eebetasboot))
+
+}
+
+
+PRESS<-function(datos,y){
+
+  datos<-as.matrix(datos)
+
+  n<-nrow(datos)
+
+  ei<-c()
+
+  for(i in 1:n){
+
+    modelopress<-lm(datos[-i,y]~datos[-i,-y])
+
+    estimado<-sum(modelopress$coef*c(1,datos[i,-y]))
+
+    ei[i]<-datos[i,y]-estimado
+
+  }
+
+  pres<-sum(ei^2)/n
+
+  return(pres)
+
+}
