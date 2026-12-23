@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PD Semanas 1 y 2 | Estrategias de Muestreo | Unidad 1</title>
+<style>
+  :root{
+    --green:#0b6b4f; --green2:#138a67; --mint:#eaf7f2; --teal:#0c7a86;
+    --blue:#2c5aa0; --sky:#eef5ff; --gold:#d49b18; --amber:#fff5d9;
+    --red:#b63d3d; --pink:#fff0f0; --ink:#1d2730; --muted:#5e6b75;
+    --line:#d9e2e7; --paper:#ffffff; --bg:#f4f7f8; --violet:#6950a1;
+    --shadow:0 10px 28px rgba(25,45,55,.09);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.52}
+  a{color:inherit}
+  .topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .topbar-inner{max-width:1180px;margin:auto;display:flex;gap:8px;align-items:center;padding:10px 18px;overflow:auto}
+  .brand{font-weight:800;color:var(--green);white-space:nowrap;margin-right:8px}
+  .navbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;text-decoration:none;font-size:.9rem;white-space:nowrap}
+  .navbtn:hover{border-color:var(--green2);color:var(--green)}
+  .printbtn{margin-left:auto;border:0;background:var(--green);color:#fff;border-radius:9px;padding:8px 12px;font-weight:700;cursor:pointer;white-space:nowrap}
+  .hero{background:linear-gradient(125deg,#073f32 0%,#0b6b4f 46%,#11858e 100%);color:#fff;padding:58px 20px 44px;position:relative;overflow:hidden}
+  .hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.07)}
+  .hero:before{width:360px;height:360px;right:-100px;top:-110px}.hero:after{width:230px;height:230px;left:-70px;bottom:-110px}
+  .hero-inner{max-width:1180px;margin:auto;position:relative;z-index:1}
+  .kicker{letter-spacing:.11em;text-transform:uppercase;font-size:.82rem;font-weight:800;opacity:.88}
+  h1{font-size:clamp(2rem,5vw,4rem);line-height:1.06;margin:9px 0 12px;max-width:980px}
+  .subtitle{font-size:1.12rem;max-width:900px;opacity:.94}
+  .hero-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+  .hero-card{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:14px 16px}
+  .hero-card b{display:block;font-size:1.25rem}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 18px 70px}
+  .section{scroll-margin-top:74px;margin-top:28px}
+  .section-title{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+  .section-title .num{width:38px;height:38px;border-radius:10px;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:900}
+  h2{margin:0;font-size:1.7rem} h3{margin:0 0 8px;font-size:1.18rem} h4{margin:0 0 6px}
+  .lead{color:var(--muted);margin-top:4px}
+  .grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+  .card.soft{box-shadow:none;background:#fbfdfd}.card.green{border-left:5px solid var(--green)}.card.blue{border-left:5px solid var(--blue)}.card.gold{border-left:5px solid var(--gold)}.card.red{border-left:5px solid var(--red)}
+  .badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 9px;font-size:.78rem;font-weight:800;background:var(--mint);color:var(--green);margin-bottom:8px}
+  .badge.blue{background:var(--sky);color:var(--blue)}.badge.gold{background:var(--amber);color:#8f6500}.badge.red{background:var(--pink);color:var(--red)}
+  .timeline{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:12px}.time{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}.time b{display:block;color:var(--green);font-size:1.03rem}.time span{font-size:.82rem;color:var(--muted)}
+  .formula{background:linear-gradient(180deg,#fbfdfd,#f3faf7);border:1px solid #cfe6dc;border-radius:13px;padding:12px 14px;margin:10px 0;font-family:"Cambria Math",Cambria,"Times New Roman",serif;font-size:1.08rem;overflow:auto}
+  .eqno{float:right;color:var(--muted);font-family:Inter,Segoe UI,Arial,sans-serif;font-size:.78rem;font-weight:700}
+  .mathbig{font-size:1.3rem;text-align:center;padding:15px}
+  .note{border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--amber);border-left:4px solid var(--gold)}
+  .warn{background:var(--pink);border-left-color:var(--red)}
+  .tip{background:var(--mint);border-left:4px solid var(--green)}
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}
+  th,td{padding:10px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:#eef4f2;color:#214b3e;font-size:.9rem}.compact th,.compact td{padding:7px 8px;font-size:.9rem}
+  .scroll{overflow:auto;border:1px solid var(--line);border-radius:12px}
+  .codewrap{position:relative;margin:10px 0}.copybtn{position:absolute;right:8px;top:8px;border:0;border-radius:7px;background:#24333a;color:#fff;padding:5px 8px;font-size:.75rem;cursor:pointer}
+  pre{margin:0;background:#172126;color:#e8f6ef;border-radius:12px;padding:16px;overflow:auto;font-size:.88rem;line-height:1.45}
+  code{font-family:Consolas,"Liberation Mono",monospace}
+  details{background:#fff;border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:0 14px}
+  summary{cursor:pointer;font-weight:800;padding:12px 0;color:var(--green)}
+  .casehead{display:flex;gap:12px;align-items:flex-start}.icon{font-size:1.7rem;line-height:1}.mini{font-size:.9rem;color:var(--muted)}
+  .steps{counter-reset:st}.step{counter-increment:st;display:grid;grid-template-columns:34px 1fr;gap:10px;margin:9px 0}.step:before{content:counter(st);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#fff;font-weight:800}
+  .role{border-top:4px solid var(--green);padding-top:12px}.role:nth-child(2){border-top-color:var(--blue)}.role:nth-child(3){border-top-color:var(--gold)}.role:nth-child(4){border-top-color:var(--violet)}
+  .interactive{background:linear-gradient(135deg,#fff,#f6fbfa);border:1px solid #badccf;border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+  .controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+  button.action{border:0;border-radius:9px;background:var(--green);color:#fff;padding:9px 13px;font-weight:800;cursor:pointer}.action.alt{background:var(--blue)}.action.ghost{background:#eef4f2;color:var(--green);border:1px solid #cfe0da}
+  .result{background:#fff;border:1px dashed #9dbeb2;border-radius:12px;padding:12px;min-height:65px}
+  canvas{width:100%;height:260px;border-radius:12px;background:#fff;border:1px solid var(--line)}
+  .quiz-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px;margin:9px 0}.options label{display:block;margin:5px 0;cursor:pointer}.feedback{font-weight:800;margin-top:7px;min-height:22px}
+  .formula-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .footer{margin-top:30px;color:var(--muted);font-size:.86rem;border-top:1px solid var(--line);padding-top:18px}
+  .sourcebox{background:#f7f7fb;border:1px solid #dedeee;border-left:4px solid var(--violet);border-radius:12px;padding:12px 14px}
+  .pillrow{display:flex;flex-wrap:wrap;gap:7px}.pill{padding:5px 9px;border-radius:999px;background:#eef4f2;font-size:.82rem;font-weight:700;color:#315a4d}
+  .divider{height:1px;background:var(--line);margin:18px 0}
+  .two-col-list{columns:2;column-gap:28px}.two-col-list li{break-inside:avoid;margin-bottom:6px}
+  .screenonly{display:block}
+  .guide{background:linear-gradient(180deg,#fffdf8,#fff7e9);border:1px solid #f0d58d;border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+  .guide h4{margin:0 0 8px;color:#8f6500}
+  .explain-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .explain-card:before{content:"";position:absolute;right:-24px;top:-24px;width:84px;height:84px;border-radius:50%;background:rgba(11,107,79,.08)}
+  .explain-card .tag{display:inline-block;padding:4px 10px;border-radius:999px;font-size:.78rem;font-weight:800;margin-bottom:8px;background:#eef4f2;color:#214b3e}
+  .explain-card h4{margin:0 0 6px;font-size:1.02rem}
+  .explain-card p{margin:0;color:var(--muted);font-size:.95rem}
+  .stepcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+  .stepcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;box-shadow:var(--shadow)}
+  .stepnum{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;margin:0 auto 8px;background:var(--green);color:#fff;font-weight:900}
+  .stepcard b{display:block;margin-bottom:6px}
+  .mini-illus{display:flex;justify-content:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+  .mini-bubble{min-width:52px;padding:7px 9px;border-radius:999px;background:#eef5ff;color:#244a84;font-weight:700;font-size:.84rem}
+  .callout{border-radius:14px;padding:14px 16px;background:#f7fbff;border-left:4px solid var(--blue);margin-top:12px}
+  .callout b{color:#1e4d90}
+  .legendline{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px;color:var(--muted);font-size:.9rem}
+  .legendchip{display:inline-block;width:14px;height:14px;border-radius:4px}
+  @media(max-width:900px){.stepcards{grid-template-columns:repeat(2,1fr)} .hero-grid,.g4{grid-template-columns:repeat(2,1fr)}.g3,.g2,.formula-grid{grid-template-columns:1fr}.timeline{grid-template-columns:repeat(3,1fr)}.two-col-list{columns:1}.printbtn{display:none}}
+  @media(max-width:560px){.stepcards{grid-template-columns:1fr} .hero-grid{grid-template-columns:1fr}.timeline{grid-template-columns:repeat(2,1fr)}.hero{padding-top:38px}.wrap{padding-left:12px;padding-right:12px}}
+  @media print{
+    body{background:#fff;font-size:10.5pt}.topbar,.screenonly,.copybtn,.controls{display:none!important}.hero{padding:24px 10px;background:#fff!important;color:#000;border-bottom:2px solid #333}.hero-card{border:1px solid #aaa;color:#000}.wrap{max-width:none;padding:12px}.card,.interactive{box-shadow:none;break-inside:avoid}.section{break-inside:auto}.formula{background:#fff}.pagebreak{break-before:page}.details-open-print details{display:block}details{break-inside:avoid}
+  }
+  .formula.latex{font-family:Inter,Segoe UI,Arial,sans-serif}
+  .formula mjx-container{font-size:115% !important}
+  .formula.mathbig mjx-container{font-size:135% !important}
+</style>
+<script>
+window.MathJax = { svg: { fontCache: "global" } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">UNALM · Estrategias de Muestreo</div>
+    <a class="navbtn" href="#alineacion">Alineación</a>
+    <a class="navbtn" href="#sem1">Semana 1</a>
+    <a class="navbtn" href="#sem2">Semana 2</a>
+    <a class="navbtn" href="#aula">Aula interactiva</a>
+    <a class="navbtn" href="#ejercicios">Ejercicios</a>
+    <a class="navbtn" href="#formulario">Formulario</a>
+    <button class="printbtn" onclick="window.print()">🖨 Imprimir / PDF</button>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="kicker">Práctica Dirigida · Semanas 1 y 2 · Unidad 1</div>
+    <h1>Muestras probabilísticas y estimadores</h1>
+    <div class="subtitle">Material práctico para trabajar conceptos, notación y fórmulas de Gutiérrez (2016) mediante cálculo manual, RStudio, casos del sector agrario y recursos visuales interactivos.</div>
+    <div class="hero-grid">
+      <div class="hero-card"><b>4 horas</b><span>2 sesiones × 120 min</span></div>
+      <div class="hero-card"><b>Manual + R</b><span>cada caso se verifica de dos maneras</span></div>
+      <div class="hero-card"><b>HT + HH</b><span>probabilidades de inclusión y selección</span></div>
+      <div class="hero-card"><b>Trabajo grupal</b><span>roles, reto y puesta en común</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+<section id="alineacion" class="section">
+  <div class="section-title"><div class="num">0</div><div><h2>Alineación con el sílabo</h2><div class="lead">La práctica se mantiene dentro de la Unidad 1 y prepara la PC01 de la semana 3.</div></div></div>
+  <div class="grid g3">
+    <div class="card green"><span class="badge">Logro de unidad</span><h3>Comprender e interpretar</h3><p>Conceptos fundamentales asociados a la teoría del muestreo, conectando <b>diseño</b>, <b>probabilidad</b> y <b>estimación</b>.</p></div>
+    <div class="card blue"><span class="badge blue">Contenidos</span><h3>Semanas 1 y 2</h3><p>Población y muestra aleatoria, soportes, diseño de muestreo, probabilidades de inclusión, estimadores de muestreo, Horvitz–Thompson y Hansen–Hurwitz.</p></div>
+    <div class="card gold"><span class="badge gold">Estrategia práctica</span><h3>Casos + tecnología</h3><p>Aprendizaje mediante casos aplicados, uso de RStudio, observación, análisis, reflexión y autoevaluación.</p></div>
+  </div>
+  <div class="sourcebox" style="margin-top:14px"><b>Base bibliográfica de esta PD.</b> Gutiérrez, H. A. (2016), <i>Estrategias de Muestreo. Diseño de encuestas y estimación de parámetros</i>: capítulo 1 (encuestas y marco de muestreo) y capítulo 2 (muestras probabilísticas y estimadores). Se conservan símbolos como <b>U, S, s, Q, p(s), π<sub>k</sub>, π<sub>kl</sub>, Δ<sub>kl</sub>, t<sub>y</sub>, t̂<sub>y,π</sub>, t̂<sub>y,p</sub></b> y la numeración de ecuaciones clave.</div>
+</section>
+
+<section class="section">
+  <div class="section-title"><div class="num">↗</div><div><h2>Ruta de las dos sesiones</h2><div class="lead">El propósito es que el estudiante primero “vea” el diseño y luego “vea” el estimador.</div></div></div>
+  <div class="timeline">
+    <div class="time"><b>15 min</b><span>Activación / caso</span></div>
+    <div class="time"><b>25 min</b><span>Resumen guiado</span></div>
+    <div class="time"><b>30 min</b><span>Cálculo manual</span></div>
+    <div class="time"><b>25 min</b><span>RStudio</span></div>
+    <div class="time"><b>20 min</b><span>Reto grupal</span></div>
+    <div class="time"><b>5 min</b><span>Ticket de salida</span></div>
+  </div>
+</section>
+
+<section id="sem1" class="section pagebreak">
+  <div class="section-title"><div class="num">1</div><div><h2>Semana 1 · Del problema real al diseño de muestreo</h2><div class="lead">Encuesta, población objetivo, marco, muestra, soporte, diseño y probabilidades de inclusión.</div></div></div>
+
+  <div class="guide" style="margin-top:16px">
+    <span class="badge gold">Inicio guiado</span>
+    <h3>Cómo leer esta semana paso a paso</h3>
+    <div class="stepcards">
+      <div class="stepcard"><div class="stepnum">1</div><b>Primero: ¿a quién quiero estudiar?</b><span class="mini">Defino la población objetivo y la unidad de observación.</span></div>
+      <div class="stepcard"><div class="stepnum">2</div><b>Luego: ¿desde dónde la seleccionaré?</b><span class="mini">Reviso el marco y detecto cobertura o duplicación.</span></div>
+      <div class="stepcard"><div class="stepnum">3</div><b>Después: ¿cuáles muestras son posibles?</b><span class="mini">Construyo el soporte <b>Q</b>.</span></div>
+      <div class="stepcard"><div class="stepnum">4</div><b>Finalmente: ¿con qué probabilidad?</b><span class="mini">Asigno <b>p(s)</b> y calculo <b>π<sub>k</sub></b>, <b>π<sub>kl</sub></b>.</span></div>
+    </div>
+    <div class="callout"><b>Idea clave:</b> en inferencia basada en el diseño, los valores <b>y<sub>k</sub></b> se consideran fijos; lo aleatorio es la muestra <b>S</b> que selecciona el diseño <b>p(·)</b>.</div>
+  </div>
+
+  <div class="interactive screenonly" style="margin-top:16px">
+    <span class="badge">Idea central</span>
+    <h3>Ruta visual del proceso de muestreo</h3>
+    <p>Este esquema resume la secuencia lógica que seguiremos en la unidad: del problema real al cálculo de probabilidades de inclusión.</p>
+    <canvas id="conceptCanvas" width="1050" height="300"></canvas>
+    <div class="result">Observa la lectura de izquierda a derecha: <b>población</b> → <b>marco</b> → <b>soporte</b> → <b>diseño</b> → <b>muestra observada</b> → <b>probabilidades de inclusión</b>.</div>
+  </div>
+
+  <div class="grid g3" style="margin-top:16px">
+    <div class="explain-card"><span class="tag">Pregunta 1</span><h4>¿Qué es la población?</h4><p>Es el conjunto completo de unidades sobre las cuales quieres concluir algo. Si el objetivo cambia, también puede cambiar la población.</p><div class="mini-illus"><span class="mini-bubble">U</span><span class="mini-bubble">N unidades</span></div></div>
+    <div class="explain-card"><span class="tag">Pregunta 2</span><h4>¿Qué es la muestra?</h4><p>Es el subconjunto que realmente observas. No basta con que sea pequeña: debe poder relacionarse con la población mediante un diseño.</p><div class="mini-illus"><span class="mini-bubble">S</span><span class="mini-bubble">n unidades</span></div></div>
+    <div class="explain-card"><span class="tag">Pregunta 3</span><h4>¿Por qué importa el diseño?</h4><p>Porque el diseño nos dice qué muestras pueden ocurrir y con qué probabilidad. Sin ese puente, no podemos justificar la inferencia.</p><div class="mini-illus"><span class="mini-bubble">Q</span><span class="mini-bubble">p(s)</span></div></div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card green">
+      <span class="badge">Resumen breve</span>
+      <h3>Ideas que deben quedar claras</h3>
+      <ul>
+        <li><b>Población objetivo</b>: colección completa de unidades que se desea estudiar.</li>
+        <li><b>Muestra</b>: subconjunto seleccionado de la población.</li>
+        <li><b>Unidad de muestreo</b>: objeto que se selecciona y permite acceder a la unidad de observación.</li>
+        <li><b>Unidad de observación</b>: objeto sobre el que finalmente se mide.</li>
+        <li><b>Marco de muestreo</b>: dispositivo que identifica, selecciona y ubica las unidades que pueden entrar al sorteo.</li>
+        <li>Una selección “al azar” <b>no basta</b>: para ser probabilística debe existir soporte y probabilidades conocidas de selección.</li>
+      </ul>
+    </div>
+    <div class="card red">
+      <span class="badge red">Auditoría del marco</span>
+      <h3>Tres defectos que invalidan o deterioran la inferencia</h3>
+      <div class="steps">
+        <div class="step"><div><b>Sobre-cobertura</b><br><span class="mini">Aparecen unidades que no pertenecen a la población objetivo.</span></div></div>
+        <div class="step"><div><b>Sub-cobertura</b><br><span class="mini">Faltan unidades que sí pertenecen a la población objetivo.</span></div></div>
+        <div class="step"><div><b>Duplicación</b><br><span class="mini">Una misma unidad aparece registrada más de una vez.</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <span class="badge blue">Notación del libro</span>
+    <h3>1. Población finita y muestra aleatoria</h3>
+    <div class="formula mathbig">U = {1, …, k, …, N}</div>
+    <p>La unidad <i>k</i>-ésima está identificada por su rótulo. El valor de la característica de interés en esa unidad se escribe <b>y<sub>k</sub></b> y, bajo inferencia basada en el diseño, se trata como una cantidad fija poblacional.</p>
+    <div class="grid g2">
+      <div>
+        <h4>Sin reemplazo</h4>
+        <div class="formula">s = (I<sub>1</sub>, I<sub>2</sub>, …, I<sub>N</sub>)′ ∈ {0,1}<sup>N</sup> <span class="eqno">(2.1.1)</span></div>
+        <div class="formula">I<sub>k</sub> = 1 si k ∈ s; 0 en otro caso <span class="eqno">(2.1.2)</span></div>
+        <div class="formula">n(S) = ∑<sub>k∈U</sub> I<sub>k</sub> <span class="eqno">(2.1.3)</span></div>
+      </div>
+      <div>
+        <h4>Con reemplazo</h4>
+        <div class="formula">s = (n<sub>1</sub>, n<sub>2</sub>, …, n<sub>N</sub>)′ ∈ ℕ<sup>N</sup> <span class="eqno">(2.1.4)</span></div>
+        <div class="formula">n(S) = m = ∑<sub>k∈U</sub> n<sub>k</sub> <span class="eqno">(2.1.5)</span></div>
+        <div class="note"><b>Tamaño efectivo:</b> número de elementos distintos observados en una muestra con reemplazo; puede ser menor que <i>m</i>.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card soft" style="margin-top:16px">
+    <span class="badge blue">Diccionario de símbolos · Gutiérrez (cap. 2)</span>
+    <div class="scroll"><table class="compact"><thead><tr><th>Símbolo</th><th>Significado en el libro</th><th>Uso en esta PD</th></tr></thead><tbody>
+      <tr><td><b>U</b></td><td>Conjunto de rótulos de la población finita, U={1,…,k,…,N}.</td><td>Padrón completo de productores/asociaciones.</td></tr>
+      <tr><td><b>N</b></td><td>Tamaño de la población finita.</td><td>Número total de unidades del padrón.</td></tr>
+      <tr><td><b>S</b> / <b>s</b></td><td>S es la muestra aleatoria; s es una realización observada.</td><td>S antes del sorteo; s después de seleccionar.</td></tr>
+      <tr><td><b>Q</b></td><td>Soporte: conjunto de todas las muestras posibles.</td><td>Se enumera en ejemplos pequeños.</td></tr>
+      <tr><td><b>p(s)</b></td><td>Probabilidad de selección de la muestra s bajo el diseño p(·).</td><td>Se asigna a cada muestra del soporte.</td></tr>
+      <tr><td><b>I<sub>k</sub>(S)</b></td><td>Indicadora de inclusión de la unidad k.</td><td>Vale 1 si k∈S y 0 en otro caso.</td></tr>
+      <tr><td><b>π<sub>k</sub></b></td><td>Probabilidad de inclusión de primer orden de k.</td><td>Entra en Horvitz–Thompson.</td></tr>
+      <tr><td><b>π<sub>kl</sub></b></td><td>Probabilidad de inclusión de segundo orden de k y l.</td><td>Se requiere para estimar la varianza de HT.</td></tr>
+      <tr><td><b>Δ<sub>kl</sub></b></td><td>Cov(I<sub>k</sub>,I<sub>l</sub>)=π<sub>kl</sub>−π<sub>k</sub>π<sub>l</sub>.</td><td>Elemento clave de (2.2.4)–(2.2.7).</td></tr>
+      <tr><td><b>y<sub>k</sub></b></td><td>Valor fijo de la característica de interés en la unidad k.</td><td>Producción de cacao de la unidad k.</td></tr>
+      <tr><td><b>t<sub>y</sub></b></td><td>Total poblacional de y.</td><td>Parámetro que se desea estimar.</td></tr>
+      <tr><td><b>d<sub>k</sub></b></td><td>Factor de expansión d<sub>k</sub>=1/π<sub>k</sub>.</td><td>Peso usado por HT.</td></tr>
+      <tr><td><b>p<sub>k</sub></b></td><td>Probabilidad de selección de k en una extracción con reemplazo.</td><td>Entra en Hansen–Hurwitz; no confundir con π<sub>k</sub>.</td></tr>
+      <tr><td><b>n<sub>k</sub>(S)</b></td><td>Número de veces que k es seleccionado con reemplazo.</td><td>Puede ser 0,1,…,m.</td></tr>
+      <tr><td><b>Z<sub>i</sub></b></td><td>Z<sub>i</sub>=y<sub>kᵢ</sub>/p<sub>kᵢ</sub>.</td><td>Estimación elemental en la i-ésima extracción.</td></tr>
+    </tbody></table></div>
+  </div>
+
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card blue">
+      <span class="badge blue">Soporte</span><h3>2. El conjunto de todas las muestras posibles</h3>
+      <div class="formula">Q = {s<sub>1</sub>, …, s<sub>q</sub>, …, s<sub>Q</sub>}</div>
+      <div class="formula">#(S<sub>n</sub>) = C(N,n) = N!/[n!(N−n)!]</div>
+      <div class="formula">#(R<sub>m</sub>) = C(N+m−1,m)</div>
+      <p class="mini">Para la sesión práctica nos centraremos en soportes pequeños que puedan enumerarse y discutirse.</p>
+    </div>
+    <div class="card green">
+      <span class="badge">Diseño de muestreo</span><h3>3. p(·) es una distribución de probabilidad sobre Q</h3>
+      <div class="formula">p(s) &gt; 0 para todo s ∈ Q</div>
+      <div class="formula">∑<sub>s∈Q</sub> p(s) = 1 <span class="eqno">(2.1.6)</span></div>
+      <div class="formula">Pr(S = s) = p(s) <span class="eqno">(2.1.7)</span></div>
+      <div class="tip"><b>Clave didáctica:</b> el diseño no es “el algoritmo”. El diseño asigna probabilidades a las muestras; el algoritmo implementa ese diseño.</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <span class="badge gold">Probabilidades de inclusión</span>
+    <h3>4. Del diseño p(s) a π<sub>k</sub> y π<sub>kl</sub></h3>
+    <div class="formula mathbig">π<sub>k</sub> = Pr(k ∈ S) = Pr(I<sub>k</sub>=1) = ∑<sub>s∋k</sub> p(s) <span class="eqno">(2.1.9)</span></div>
+    <div class="formula">π<sub>k</sub> = E[I<sub>k</sub>(S)] = ∑<sub>s∈Q</sub> I<sub>k</sub>(s)p(s) <span class="eqno">(2.1.11)</span></div>
+    <div class="formula mathbig">π<sub>kl</sub> = Pr(k ∈ S y l ∈ S) = ∑<sub>s∋k,l</sub> p(s) <span class="eqno">(2.1.12)</span></div>
+    <div class="formula">Δ<sub>kl</sub> = Cov(I<sub>k</sub>,I<sub>l</sub>) = π<sub>kl</sub> − π<sub>k</sub>π<sub>l</sub></div>
+    <div class="pillrow"><span class="pill">E(I<sub>k</sub>) = π<sub>k</sub></span><span class="pill">Var(I<sub>k</sub>) = π<sub>k</sub>(1−π<sub>k</sub>)</span><span class="pill">Para tamaño fijo: ∑π<sub>k</sub> = n</span></div>
+  </div>
+
+  <div class="card gold" style="margin-top:16px">
+    <div class="casehead"><div class="icon">🌱</div><div><span class="badge gold">Caso contextualizado · cacao peruano</span><h3>Productores de cacao: soporte, diseño y probabilidades de inclusión</h3><p class="mini">Contexto inspirado en estudios de caracterización de productores de cacao en Perú; valores numéricos reducidos con fines didácticos.</p></div></div>
+    <p>Una agencia agraria dispone de un padrón depurado de <b>N=5 unidades productoras de cacao</b> y seleccionará exactamente <b>n=2</b>. Para mantener la misma lógica del capítulo 2 de Gutiérrez, el diseño asigna las siguientes probabilidades a las diez muestras del soporte Q:</p>
+    <div class="scroll"><table class="compact"><thead><tr><th>s</th><th>{1,2}</th><th>{1,3}</th><th>{1,4}</th><th>{1,5}</th><th>{2,3}</th><th>{2,4}</th><th>{2,5}</th><th>{3,4}</th><th>{3,5}</th><th>{4,5}</th></tr></thead><tbody><tr><td><b>p(s)</b></td><td>0.13</td><td>0.20</td><td>0.15</td><td>0.10</td><td>0.15</td><td>0.04</td><td>0.02</td><td>0.06</td><td>0.07</td><td>0.08</td></tr></tbody></table></div>
+    <div class="grid g2" style="margin-top:12px">
+      <div><h4>Trabajo manual</h4><ol>
+        <li>Verifique las condiciones de un diseño de muestreo: p(s)&gt;0 y ∑<sub>s∈Q</sub>p(s)=1.</li>
+        <li>Calcule π<sub>1</sub>,…,π<sub>5</sub> mediante (2.1.9).</li>
+        <li>Compruebe la propiedad de tamaño fijo: ∑<sub>k∈U</sub>π<sub>k</sub>=n.</li>
+        <li>Calcule π<sub>12</sub> y Δ<sub>12</sub>.</li>
+      </ol></div>
+      <div class="note"><b>Pista del libro:</b> π<sub>k</sub> se obtiene sumando p(s) sobre todas las muestras que contienen a k. Como n=2, para k≠l la probabilidad π<sub>kl</sub> coincide con la probabilidad de la muestra {k,l}.</div>
+    </div>
+    <details><summary>Ver solución manual</summary>
+      <div class="formula">π<sub>1</sub>=0.13+0.20+0.15+0.10=<b>0.58</b></div>
+      <div class="formula">π<sub>2</sub>=0.13+0.15+0.04+0.02=<b>0.34</b></div>
+      <div class="formula">π<sub>3</sub>=0.20+0.15+0.06+0.07=<b>0.48</b></div>
+      <div class="formula">π<sub>4</sub>=0.15+0.04+0.06+0.08=<b>0.33</b></div>
+      <div class="formula">π<sub>5</sub>=0.10+0.02+0.07+0.08=<b>0.27</b></div>
+      <p>Comprobación: 0.58+0.34+0.48+0.33+0.27=<b>2=n</b>.</p>
+      <div class="formula">π<sub>12</sub>=Pr(1∈S y 2∈S)=p({1,2})=<b>0.13</b></div>
+      <div class="formula">Δ<sub>12</sub>=π<sub>12</sub>−π<sub>1</sub>π<sub>2</sub>=0.13−(0.58)(0.34)=<b>−0.0672</b></div>
+    </details>
+  </div>
+
+  <div class="card blue" style="margin-top:16px">
+    <span class="badge blue">RStudio · funciones usadas por Gutiérrez</span>
+    <h3>Laboratorio 1: Support(), Ik(), Pik(), Pikl() y Deltakl()</h3>
+    <p>Se reproduce en R el mismo caso de cacao. Así, el cálculo manual y el cálculo computacional usan exactamente el mismo soporte y el mismo diseño.</p>
+    <div class="codewrap"><button class="copybtn" onclick="copyCode(this)">Copiar</button><pre><code># Instalar una sola vez si es necesario
+# install.packages("TeachingSampling")
+library(TeachingSampling)
+
+U <- c("Cacao-1","Cacao-2","Cacao-3","Cacao-4","Cacao-5")
+N <- length(U)
+n <- 2
+
+# Soporte sin reemplazo de tamaño fijo
+Q <- Support(N, n, U)
+Q
+
+# Diseño p(·): probabilidades de las 10 muestras
+p <- c(0.13,0.20,0.15,0.10,0.15,0.04,0.02,0.06,0.07,0.08)
+sum(p)
+
+# Indicadoras y probabilidades de inclusión
+Ind   <- Ik(N, n)
+pik   <- Pik(p, Ind)
+pikl  <- Pikl(N, n, p)
+Delta <- Deltakl(N, n, p)
+
+pik
+sum(pik)       # = n = 2
+pikl
+Delta
+rowSums(Delta) # = 0 en un diseño de tamaño fijo</code></pre></div>
+    <div class="note"><b>Conexión con el libro:</b> antes de estimar un total, el estudiante debe distinguir p(s), π<sub>k</sub>, π<sub>kl</sub> y Δ<sub>kl</sub>. Estas cantidades reaparecen directamente en las fórmulas de varianza de Horvitz–Thompson.</div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <span class="badge">Ticket de salida · 5 min</span>
+    <div class="grid g3">
+      <div><b>1.</b> ¿Qué condición distingue una muestra probabilística de una selección “al azar” informal?</div>
+      <div><b>2.</b> ¿Qué diferencia existe entre p(s) y π<sub>k</sub>?</div>
+      <div><b>3.</b> Si el diseño tiene tamaño fijo n, ¿qué debe valer ∑π<sub>k</sub>?</div>
+    </div>
+  </div>
+</section>
+
+<section id="sem2" class="section pagebreak">
+  <div class="section-title"><div class="num">2</div><div><h2>Semana 2 · De la muestra a la estimación</h2><div class="lead">Parámetros, estimadores, sesgo, precisión, Horvitz–Thompson y Hansen–Hurwitz.</div></div></div>
+
+  <div class="guide" style="margin-top:16px">
+    <span class="badge gold">Lectura guiada</span>
+    <h3>Qué debe pensar el estudiante en esta semana</h3>
+    <div class="grid g3">
+      <div class="explain-card"><span class="tag">Paso A</span><h4>Identificar el parámetro</h4><p>Antes de estimar, hay que decidir qué se busca: total, media o proporción. En esta PD el foco inicial es el total poblacional <b>t<sub>y</sub></b>.</p></div>
+      <div class="explain-card"><span class="tag">Paso B</span><h4>Relacionar muestra y peso</h4><p>En HT, cada unidad observada representa a otras unidades. Por eso aparece el peso <b>d<sub>k</sub>=1/π<sub>k</sub></b>.</p></div>
+      <div class="explain-card"><span class="tag">Paso C</span><h4>Interpretar la precisión</h4><p>Una estimación no se juzga solo por su valor. También importa cuánta variabilidad tiene; por eso calculamos varianza, error estándar y <b>cve</b>.</p></div>
+    </div>
+    <div class="callout"><b>Regla práctica:</b> si una fórmula te parece larga, léela en piezas: <b>qué suma</b>, <b>qué pesa</b> y <b>qué mide la variabilidad</b>.</div>
+  </div>
+
+  <div class="interactive screenonly" style="margin-top:16px">
+    <span class="badge blue">Paso a paso</span>
+    <h3>De la muestra observada al estimador</h3>
+    <p>Este organizador visual resume cómo se conectan <b>y<sub>k</sub></b>, <b>π<sub>k</sub></b>, los pesos y la estimación final.</p>
+    <canvas id="estimatorCanvas" width="1050" height="300"></canvas>
+    <div class="result">Lectura sugerida: <b>dato fijo</b> → <b>muestra seleccionada</b> → <b>peso de expansión</b> → <b>estimador</b> → <b>varianza y precisión</b>.</div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card green">
+      <span class="badge">Parámetros poblacionales</span>
+      <div class="formula">t<sub>y</sub> = ∑<sub>k∈U</sub> y<sub>k</sub> <span class="eqno">(2.1.13)</span></div>
+      <div class="formula">ȳ<sub>U</sub> = [∑<sub>k∈U</sub> y<sub>k</sub>]/N = t<sub>y</sub>/N <span class="eqno">(2.1.14)</span></div>
+      <div class="formula">S²<sub>yU</sub> = [∑<sub>k∈U</sub>(y<sub>k</sub>−ȳ<sub>U</sub>)²]/(N−1) <span class="eqno">(2.1.15)</span></div>
+    </div>
+    <div class="card blue">
+      <span class="badge blue">Estadística y estimador</span>
+      <div class="formula">E(G)=∑<sub>s∈Q</sub>p(s)G(s) <span class="eqno">(2.1.16)</span></div>
+      <div class="formula">Var(G)=∑<sub>s∈Q</sub>p(s)[G(s)−E(G)]² <span class="eqno">(2.1.18)</span></div>
+      <div class="formula">B(T̂)=E(T̂)−T <span class="eqno">(2.1.20)</span></div>
+      <div class="formula">ECM(T̂)=Var(T̂)+B²(T̂) <span class="eqno">(2.1.22)</span></div>
+    </div>
+  </div>
+  <div class="note" style="margin-top:12px"><b>La estrategia de muestreo</b> se define como la dupla <b>(p(·), T̂)</b>: una elección conjunta del diseño y del estimador. En el libro, esta conexión es central: no se evalúa al estimador separado del diseño que generó la muestra.</div>
+
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card green">
+      <span class="badge">Lectura sencilla de HT</span>
+      <h3>Cómo interpretar <b>t̂<sub>y,π</sub></b></h3>
+      <ul>
+        <li>Tomas cada unidad observada.</li>
+        <li>Divides su valor <b>y<sub>k</sub></b> entre su probabilidad de inclusión <b>π<sub>k</sub></b>.</li>
+        <li>Ese cociente “expande” el dato observado.</li>
+        <li>Finalmente sumas todos los aportes de las unidades muestrales.</li>
+      </ul>
+      <div class="tip"><b>Idea intuitiva:</b> una unidad difícil de incluir (<b>π<sub>k</sub></b> pequeña) recibe un peso mayor.</div>
+    </div>
+    <div class="card blue">
+      <span class="badge blue">Lectura sencilla de la varianza</span>
+      <h3>Cómo interpretar <b>V̂ar(t̂<sub>π</sub>)</b></h3>
+      <ul>
+        <li>No mide el total poblacional.</li>
+        <li>Mide cuánto puede variar la estimación de una muestra a otra.</li>
+        <li>Para calcularla usamos <b>Δ<sub>kl</sub></b>, <b>π<sub>kl</sub></b> y los aportes <b>y<sub>k</sub>/π<sub>k</sub></b>.</li>
+        <li>Luego tomamos la raíz cuadrada para obtener el error estándar.</li>
+      </ul>
+      <div class="tip"><b>Después de la varianza</b> solemos reportar también <b>cve</b>, porque ayuda a describir la precisión en términos relativos.</div>
+    </div>
+  </div>
+
+  <div class="card soft" style="margin-top:16px">
+    <span class="badge blue">Precisión · fórmula del libro</span>
+    <div class="formula mathbig">cve(T̂)=√V̂ar(T̂)/T̂ <span class="eqno">(2.2.1)</span></div>
+    <p class="mini">Gutiérrez utiliza el coeficiente de variación estimado como indicador de la precisión de la estimación obtenida a partir de la muestra.</p>
+  </div>
+
+  <div class="card green" style="margin-top:16px">
+    <span class="badge">Horvitz–Thompson · fórmulas del capítulo 2</span>
+    <h3>Estimación del total y cálculo de la varianza</h3>
+    <div class="formula mathbig">t̂<sub>y,π</sub> = ∑<sub>S</sub> y<sub>k</sub>/π<sub>k</sub> = ∑<sub>S</sub> d<sub>k</sub>y<sub>k</sub>, &nbsp; d<sub>k</sub>=1/π<sub>k</sub> <span class="eqno">(2.2.2)</span></div>
+    <div class="formula">E(t̂<sub>y,π</sub>)=t<sub>y</sub>, si π<sub>k</sub>&gt;0 para todo k∈U <span class="eqno">(2.2.3)</span></div>
+    <div class="formula">Var<sub>1</sub>(t̂<sub>y,π</sub>) = ∑∑<sub>U</sub> Δ<sub>kl</sub> (y<sub>k</sub>/π<sub>k</sub>)(y<sub>l</sub>/π<sub>l</sub>) <span class="eqno">(2.2.4)</span></div>
+    <div class="formula">Var<sub>2</sub>(t̂<sub>y,π</sub>) = −(1/2)∑∑<sub>U</sub> Δ<sub>kl</sub>(y<sub>k</sub>/π<sub>k</sub>−y<sub>l</sub>/π<sub>l</sub>)² <span class="eqno">(2.2.5)</span></div>
+    <div class="formula">V̂ar<sub>1</sub>(t̂<sub>y,π</sub>) = ∑∑<sub>S</sub> (Δ<sub>kl</sub>/π<sub>kl</sub>)(y<sub>k</sub>/π<sub>k</sub>)(y<sub>l</sub>/π<sub>l</sub>) <span class="eqno">(2.2.6)</span></div>
+    <div class="formula">V̂ar<sub>2</sub>(t̂<sub>y,π</sub>) = −(1/2)∑∑<sub>S</sub> (Δ<sub>kl</sub>/π<sub>kl</sub>)(y<sub>k</sub>/π<sub>k</sub>−y<sub>l</sub>/π<sub>l</sub>)² <span class="eqno">(2.2.7)</span></div>
+    <div class="note"><b>Condición indicada en el libro:</b> para construir los estimadores insesgados (2.2.6) y (2.2.7), se requiere π<sub>kl</sub>&gt;0. Para diseños de tamaño fijo puede emplearse la forma Sen–Yates–Grundy (2.2.5) y su estimador (2.2.7).</div>
+    <details><summary>Intervalo de confianza que presenta Gutiérrez</summary>
+      <div class="formula">IC(1−α)=[t̂<sub>y,π</sub>−z<sub>1−α/2</sub>√Var(t̂<sub>y,π</sub>), t̂<sub>y,π</sub>+z<sub>1−α/2</sub>√Var(t̂<sub>y,π</sub>)] <span class="eqno">(2.2.8)</span></div>
+      <div class="formula">IC<sub>s</sub>(1−α)=[t̂<sub>y,π</sub>−z<sub>1−α/2</sub>√V̂ar(t̂<sub>y,π</sub>), t̂<sub>y,π</sub>+z<sub>1−α/2</sub>√V̂ar(t̂<sub>y,π</sub>)] <span class="eqno">(2.2.9)</span></div>
+    </details>
+  </div>
+
+    <div class="card gold" style="margin-top:16px">
+    <div class="casehead"><div class="icon">🍫</div><div><span class="badge gold">Caso cacao · HT · cálculo manual como en el libro</span><h3>Estimación del total de producción y de su varianza</h3><p class="mini">Se conserva el diseño de la semana 1. Los valores son didácticos; el contexto corresponde a una investigación realista de caracterización de productores de cacao.</p></div></div>
+    <p>Para las cinco unidades del padrón, la producción mensual (quintales) es <b>y=(32,34,46,89,35)</b>. Para mostrar el procedimiento completo conocemos didácticamente <b>t<sub>y</sub>=236</b>, aunque en una encuesta real este total es justamente el parámetro desconocido. Suponga que se observó la muestra <b>s={1,2}</b>.</p>
+    <div class="scroll"><table class="compact"><thead><tr><th>k</th><th>y<sub>k</sub></th><th>π<sub>k</sub></th><th>d<sub>k</sub>=1/π<sub>k</sub></th><th>y<sub>k</sub>/π<sub>k</sub></th></tr></thead><tbody>
+      <tr><td>1</td><td>32</td><td>0.58</td><td>1.7241</td><td>55.1724</td></tr>
+      <tr><td>2</td><td>34</td><td>0.34</td><td>2.9412</td><td>100.0000</td></tr>
+    </tbody></table></div>
+    <details open><summary>1) Estimador de Horvitz–Thompson</summary>
+      <div class="formula latex mathbig">\[
+      \hat t_{y,\pi}=\frac{32}{0.58}+\frac{34}{0.34}=155.1724
+      \]</div>
+    </details>
+    <details open><summary>2) Estimación de la varianza con (2.2.6): procedimiento manual como en Gutiérrez</summary>
+      <p>Para <b>s={1,2}</b>: \(\pi_{11}=\pi_1=0.58\), \(\pi_{22}=\pi_2=0.34\) y \(\pi_{12}=\pi_{21}=0.13\). Primero se calculan los cocientes \(\Delta_{kl}/\pi_{kl}\):</p>
+      <div class="formula latex">\[
+      \frac{\Delta_{11}}{\pi_{11}}=\frac{\pi_{11}-\pi_1\pi_1}{\pi_{11}}=\frac{0.58-0.58^2}{0.58}=0.42
+      \]</div>
+      <div class="formula latex">\[
+      \frac{\Delta_{12}}{\pi_{12}}=\frac{\pi_{12}-\pi_1\pi_2}{\pi_{12}}=\frac{0.13-0.58\times0.34}{0.13}\cong -0.52
+      \]</div>
+      <div class="formula latex">\[
+      \frac{\Delta_{21}}{\pi_{21}}=\frac{\pi_{21}-\pi_2\pi_1}{\pi_{21}}=\frac{0.13-0.34\times0.58}{0.13}\cong -0.52
+      \]</div>
+      <div class="formula latex">\[
+      \frac{\Delta_{22}}{\pi_{22}}=\frac{\pi_{22}-\pi_2\pi_2}{\pi_{22}}=\frac{0.34-0.34^2}{0.34}=0.66
+      \]</div>
+      <p>Por tanto, utilizando <b>(2.2.6)</b>, el estimador de la varianza será</p>
+      <div class="formula latex">\[
+      \widehat{Var}(\hat t_{\pi})=
+      \frac{\Delta_{11}}{\pi_{11}}\frac{y_1}{\pi_1}\frac{y_1}{\pi_1}
+      +\frac{\Delta_{12}}{\pi_{12}}\frac{y_1}{\pi_1}\frac{y_2}{\pi_2}
+      +\frac{\Delta_{21}}{\pi_{21}}\frac{y_2}{\pi_2}\frac{y_1}{\pi_1}
+      +\frac{\Delta_{22}}{\pi_{22}}\frac{y_2}{\pi_2}\frac{y_2}{\pi_2}
+      \]</div>
+      <p>y su respectiva estimación será</p>
+      <div class="formula latex">\[
+      0.42\left(\frac{32}{0.58}\right)^2-2(0.52)\left(\frac{32\times34}{0.58\times0.34}\right)+0.66\left(\frac{34}{0.34}\right)^2\cong 2140
+      \]</div>
+      <div class="formula latex">\[
+      \widehat{cve}(\hat t_{\pi})=\frac{\sqrt{\widehat{Var}(\hat t_{\pi})}}{\hat t_{\pi}}=\frac{\sqrt{2140}}{155.1724}\cong 0.2979\approx 29.8\%
+      \]</div>
+      <div class="note"><b>Importante.</b> En esta PD se replica el desarrollo <b>manual</b> tal como aparece en el ejemplo del libro: se redondean \(\Delta_{12}/\pi_{12}\) y \(\Delta_{21}/\pi_{21}\) a <b>−0.52</b>, por lo que la estimación reportada es aproximadamente <b>2140</b>.</div>
+    </details>
+    <details><summary>3) Forma de tamaño fijo (2.2.7)</summary>
+      <div class="formula latex">\[
+      \widehat{Var}_2(\hat t_{y,\pi})=-\frac{1}{2}\sum\sum_S\frac{\Delta_{kl}}{\pi_{kl}}\left(\frac{y_k}{\pi_k}-\frac{y_l}{\pi_l}\right)^2
+      \]</div>
+      <div class="formula latex">\[
+      \widehat{Var}_2(\hat t_{y,\pi})=-\left(\frac{\Delta_{12}}{\pi_{12}}\right)\left(\frac{32}{0.58}-\frac{34}{0.34}\right)^2\cong 1045.59
+      \]</div>
+      <div class="tip"><b>Comentario docente.</b> Esta es la forma tipo Sen–Yates–Grundy para diseños de tamaño fijo. Tal como advierte Gutiérrez, los estimadores de la varianza no tienen por qué coincidir en una muestra particular.</div>
+    </details>
+    <details><summary>4) RStudio: reproducción del cálculo manual y verificación computacional</summary>
+      <div class="codewrap"><button class="copybtn" onclick="copyCode(this)">Copiar</button><pre><code>library(TeachingSampling)
+
+# Población didáctica del caso cacao
+y <- c(32,34,46,89,35)
+N <- length(y); n <- 2
+p <- c(0.13,0.20,0.15,0.10,0.15,0.04,0.02,0.06,0.07,0.08)
+
+# Probabilidades del diseño
+Ind    <- Ik(N,n)
+pik_U  <- Pik(p,Ind)
+pikl_U <- Pikl(N,n,p)
+Delta_U <- Deltakl(N,n,p)
+
+# Muestra observada s={1,2}
+sam <- c(1,2)
+ys  <- y[sam]
+pik <- pik_U[sam]
+
+# Horvitz-Thompson
+t_hat <- HT(ys,pik)[1]
+t_hat
+
+# --- Reproducción manual del ejemplo impreso de Gutiérrez ---
+a11 <- round((0.58 - 0.58^2)/0.58, 2)
+a12 <- round((0.13 - 0.58*0.34)/0.13, 2)
+a21 <- round((0.13 - 0.34*0.58)/0.13, 2)
+a22 <- round((0.34 - 0.34^2)/0.34, 2)
+
+Vhat1_manual <- a11*(32/0.58)^2 +
+                a12*(32/0.58)*(34/0.34) +
+                a21*(34/0.34)*(32/0.58) +
+                a22*(34/0.34)^2
+Vhat1_manual  # aproximadamente 2140
+
+# cve manual
+sqrt(Vhat1_manual)/t_hat
+
+# --- Verificación computacional con decimales completos ---
+Delta_s <- Delta_U[sam,sam]
+pikl_s  <- pikl_U[sam,sam]
+r <- ys/pik
+Vhat1_exacta <- sum((Delta_s/pikl_s) * outer(r,r))
+Vhat1_exacta
+
+# Forma de tamaño fijo (2.2.7)
+dif2 <- outer(r,r,function(a,b)(a-b)^2)
+Vhat2 <- -0.5*sum((Delta_s/pikl_s)*dif2)
+Vhat2</code></pre></div>
+    </details>
+
+    <div id="varviz" class="interactive screenonly" style="margin-top:14px">
+      <h4 style="margin:0 0 8px">Aportes de los cuatro términos de \(\widehat{Var}(\hat t_{\pi})\)</h4>
+      <p class="mini">Elija la versión que desea visualizar: <b>redondeada como en el libro</b> o con <b>decimales completos</b>.</p>
+      <canvas id="varCanvas" width="1000" height="280"></canvas>
+      <div class="controls">
+        <button class="action" onclick="drawVarCanvas('rounded')">Ver cálculo del libro</button>
+        <button class="action alt" onclick="drawVarCanvas('exact')">Ver decimales completos</button>
+      </div>
+      <div class="result" id="varResult">La matriz mostrará los cuatro aportes: (1,1), (1,2), (2,1) y (2,2).</div>
+    </div>
+  </div>
+
+
+  <div class="card blue" style="margin-top:16px">
+    <span class="badge blue">Hansen–Hurwitz · fórmulas del capítulo 2</span>
+    <h3>Muestreo con reemplazo: p<sub>k</sub>, Z<sub>i</sub>, estimador y varianza</h3>
+    <div class="formula">∑<sub>k∈U</sub>p<sub>k</sub>=1, &nbsp; p<sub>k</sub>&gt;0</div>
+    <div class="formula">E[n<sub>k</sub>(S)]=mp<sub>k</sub>, &nbsp; Var[n<sub>k</sub>(S)]=mp<sub>k</sub>(1−p<sub>k</sub>)</div>
+    <div class="formula">π<sub>k</sub>=1−(1−p<sub>k</sub>)<sup>m</sup> <span class="eqno">(2.2.21)</span></div>
+    <div class="formula">π<sub>kl</sub>=1−(1−p<sub>k</sub>)<sup>m</sup>−(1−p<sub>l</sub>)<sup>m</sup>+(1−p<sub>k</sub>−p<sub>l</sub>)<sup>m</sup> <span class="eqno">(2.2.22)</span></div>
+    <div class="formula">Z<sub>i</sub>=y<sub>kᵢ</sub>/p<sub>kᵢ</sub> <span class="eqno">(2.2.30)</span></div>
+    <div class="formula">E(Z<sub>i</sub>)=t<sub>y</sub> <span class="eqno">(2.2.32)</span></div>
+    <div class="formula">Var(Z<sub>i</sub>)=∑<sub>U</sub>p<sub>k</sub>(y<sub>k</sub>/p<sub>k</sub>−t<sub>y</sub>)² <span class="eqno">(2.2.33)</span></div>
+    <div class="formula mathbig">t̂<sub>y,p</sub>=(1/m)∑<sub>i=1</sub><sup>m</sup>y<sub>kᵢ</sub>/p<sub>kᵢ</sub> <span class="eqno">(2.2.34)</span></div>
+    <div class="formula">Var(t̂<sub>y,p</sub>)=(1/m)∑<sub>k=1</sub><sup>N</sup>p<sub>k</sub>(y<sub>k</sub>/p<sub>k</sub>−t<sub>y</sub>)² <span class="eqno">(2.2.35)</span></div>
+    <div class="formula">Var(t̂<sub>y,p</sub>)=(1/m)[∑<sub>k=1</sub><sup>N</sup>y<sub>k</sub>²/p<sub>k</sub>−t<sub>y</sub>²] <span class="eqno">(2.2.36)</span></div>
+    <div class="formula">V̂ar(t̂<sub>y,p</sub>)=[1/(m(m−1))]∑<sub>i=1</sub><sup>m</sup>(y<sub>kᵢ</sub>/p<sub>kᵢ</sub>−t̂<sub>y,p</sub>)² <span class="eqno">(2.2.37)</span></div>
+  </div>
+
+  <div class="card gold" style="margin-top:16px">
+    <div class="casehead"><div class="icon">🍫</div><div><span class="badge gold">Caso cacao · HH</span><h3>Estimación con reemplazo y unidades repetidas</h3><p class="mini">Se usa la misma población didáctica para comparar qué cambia al pasar de probabilidades de inclusión a probabilidades de selección.</p></div></div>
+    <p>Considere la misma característica y=(32,34,46,89,35), pero ahora cada extracción usa <b>p=(0.25,0.25,0.125,0.125,0.25)</b>. Se realizan <b>m=3</b> extracciones independientes con reemplazo y se obtiene la secuencia <b>(3,1,1)</b>.</p>
+    <div class="scroll"><table class="compact"><thead><tr><th>i</th><th>kᵢ</th><th>y<sub>kᵢ</sub></th><th>p<sub>kᵢ</sub></th><th>Z<sub>i</sub>=y<sub>kᵢ</sub>/p<sub>kᵢ</sub></th></tr></thead><tbody>
+      <tr><td>1</td><td>3</td><td>46</td><td>0.125</td><td>368</td></tr>
+      <tr><td>2</td><td>1</td><td>32</td><td>0.25</td><td>128</td></tr>
+      <tr><td>3</td><td>1</td><td>32</td><td>0.25</td><td>128</td></tr>
+    </tbody></table></div>
+    <details open><summary>Solución manual</summary>
+      <div class="formula mathbig">t̂<sub>y,p</sub>=(368+128+128)/3=<b>208</b></div>
+      <div class="formula">V̂ar(t̂<sub>y,p</sub>)=[(368−208)²+(128−208)²+(128−208)²]/[3(2)]=<b>6400</b></div>
+      <div class="formula">EE=80; &nbsp; cve=80/208=<b>0.3846</b>≈38.5%</div>
+      <div class="tip"><b>Lectura:</b> la repetición de la unidad 1 es válida porque el esquema es con reemplazo. El estimador HH trabaja con las m extracciones; no elimina las repeticiones antes de calcular.</div>
+    </details>
+    <div class="codewrap"><button class="copybtn" onclick="copyCode(this)">Copiar</button><pre><code>library(TeachingSampling)
+
+y  <- c(32,34,46,89,35)
+pk <- c(0.25,0.25,0.125,0.125,0.25)
+m  <- 3
+sam <- c(3,1,1)
+
+ym  <- y[sam]
+pkm <- pk[sam]
+
+# Hansen-Hurwitz
+t_hat_HH <- HH(ym,pkm)[1]
+Z <- ym/pkm
+Vhat_HH <- sum((Z-t_hat_HH)^2)/(m*(m-1))
+EE_HH <- sqrt(Vhat_HH)
+cve_HH <- EE_HH/t_hat_HH
+c(t_hat=t_hat_HH,Vhat=Vhat_HH,EE=EE_HH,cve=cve_HH)
+
+# Verificación teórica solo porque en el ejemplo didáctico conocemos toda U
+ty <- sum(y)
+Var_HH <- sum(pk*(y/pk-ty)^2)/m
+Var_HH</code></pre></div>
+  </div>
+
+  <div class="card red" style="margin-top:16px">
+    <span class="badge red">Comparación que deben verbalizar</span>
+    <div class="scroll"><table><thead><tr><th>Aspecto</th><th>Horvitz–Thompson</th><th>Hansen–Hurwitz</th></tr></thead><tbody>
+      <tr><td>Probabilidad que entra directamente al estimador</td><td>π<sub>k</sub>: probabilidad de <b>inclusión</b></td><td>p<sub>k</sub>: probabilidad de <b>selección en cada extracción</b></td></tr>
+      <tr><td>Repeticiones</td><td>Usualmente asociado aquí a diseño sin reemplazo</td><td>Diseño con reemplazo: una unidad puede repetirse</td></tr>
+      <tr><td>Forma</td><td>∑ y<sub>k</sub>/π<sub>k</sub></td><td>(1/m)∑ y<sub>kᵢ</sub>/p<sub>kᵢ</sub></td></tr>
+      <tr><td>Condición de insesgamiento destacada</td><td>π<sub>k</sub>&gt;0 para todo k</td><td>p<sub>k</sub>&gt;0 para todo k</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+
+<section id="aula" class="section pagebreak">
+  <div class="section-title"><div class="num">★</div><div><h2>Aplicación en aula · trabajo grupal interactivo</h2><div class="lead">Una actividad que obliga a decidir, calcular, verificar y argumentar.</div></div></div>
+
+  <div class="card">
+    <span class="badge">Reto: “Comité de diseño muestral” · 25–30 min</span>
+    <p><b>Situación.</b> Una agencia agraria necesita estimar una característica total de una población finita. Cada grupo recibe el mismo marco pequeño, pero una <b>tarjeta de diseño</b> distinta. El grupo debe decidir qué información usar, construir las probabilidades necesarias y justificar el estimador.</p>
+    <div class="grid g4">
+      <div class="role"><h4>Rol 1 · Diseñador</h4><p class="mini">Identifica U, Q, p(s), reemplazo y tamaño fijo/aleatorio.</p></div>
+      <div class="role"><h4>Rol 2 · Calculista</h4><p class="mini">Obtiene π<sub>k</sub>, π<sub>kl</sub> o p<sub>k</sub> y calcula el estimador manualmente.</p></div>
+      <div class="role"><h4>Rol 3 · Verificador R</h4><p class="mini">Reproduce el procedimiento en RStudio y contrasta resultados.</p></div>
+      <div class="role"><h4>Rol 4 · Relator</h4><p class="mini">Explica en 90 segundos por qué HT o HH es coherente con el diseño.</p></div>
+    </div>
+    <div class="divider"></div>
+    <div class="grid g2">
+      <div>
+        <h3>Producto de grupo</h3>
+        <ol>
+          <li>Una tabla con la notación correcta.</li>
+          <li>El cálculo manual.</li>
+          <li>Una captura o salida de R.</li>
+          <li>Una interpretación en máximo 3 líneas.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Rúbrica exprés · 5 puntos</h3>
+        <ul>
+          <li>1 p: identifica correctamente diseño y soporte.</li>
+          <li>1 p: probabilidades correctas.</li>
+          <li>1 p: estimador correcto.</li>
+          <li>1 p: verificación en R.</li>
+          <li>1 p: interpretación / defensa oral.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="interactive" style="margin-top:16px">
+    <span class="badge">Explora el diseño</span>
+    <h3>¿Por qué el estimador es aleatorio si y<sub>k</sub> es fijo?</h3>
+    <p>El valor poblacional no cambia; cambia la muestra S seleccionada por p(·). Sortee una muestra o repita el experimento muchas veces.</p>
+    <div class="controls"><button class="action" onclick="drawHT()">Sortear 1 muestra HT</button><button class="action alt" onclick="simHT(100)">Simular 100</button><button class="action ghost" onclick="resetHT()">Reiniciar</button></div>
+    <canvas id="htCanvas" width="1050" height="250"></canvas>
+    <div id="htResult" class="result">Población didáctica de cacao y=(32,34,46,89,35), t<sub>y</sub>=236. Diseño de tamaño fijo n=2 con diez muestras posibles.</div>
+  </div>
+
+  <div class="interactive" style="margin-top:16px">
+    <span class="badge blue">Explora la selección con reemplazo</span>
+    <h3>¿Qué cambia cuando la selección es con reemplazo?</h3>
+    <p>Cada extracción usa p<sub>k</sub>; una unidad puede aparecer más de una vez. Observe la secuencia y el estimador.</p>
+    <div class="controls"><button class="action" onclick="drawHH()">Sortear m=3</button><button class="action alt" onclick="simHH(100)">Simular 100</button><button class="action ghost" onclick="resetHH()">Reiniciar</button></div>
+    <canvas id="hhCanvas" width="1050" height="250"></canvas>
+    <div id="hhResult" class="result">Población didáctica de cacao y=(32,34,46,89,35), t<sub>y</sub>=236; p=(0.25,0.25,0.125,0.125,0.25), m=3.</div>
+  </div>
+
+  <div class="card gold" style="margin-top:16px">
+    <span class="badge gold">Dinámica de discusión · 8 min</span>
+    <h3>“Defiéndelo o corrígelo”</h3>
+    <p>Cada grupo recibe una afirmación. Tiene 90 segundos para decidir si es correcta y justificar usando la notación de Gutiérrez.</p>
+    <div class="grid g2">
+      <div class="quiz-card">A. “Si una muestra fue escogida al azar, entonces necesariamente es probabilística.”</div>
+      <div class="quiz-card">B. “En un diseño de tamaño fijo, ∑π<sub>k</sub>=n.”</div>
+      <div class="quiz-card">C. “p(s) y π<sub>k</sub> son la misma probabilidad expresada de dos formas.”</div>
+      <div class="quiz-card">D. “En HH, si una unidad aparece dos veces, debe dejarse una sola observación para no sesgar.”</div>
+    </div>
+    <details><summary>Clave docente</summary><p><b>A: Falso.</b> Se requiere soporte y probabilidades de selección conocidas. <b>B: Verdadero.</b> Resultado para diseño de tamaño fijo. <b>C: Falso.</b> p(s) es probabilidad de una muestra; π<sub>k</sub> es probabilidad de inclusión de una unidad. <b>D: Falso.</b> Las repeticiones son parte del diseño con reemplazo y entran en las m extracciones de HH.</p></details>
+  </div>
+</section>
+
+<section id="ejercicios" class="section pagebreak">
+  <div class="section-title"><div class="num">✎</div><div><h2>Banco de ejercicios</h2><div class="lead">Pensado para resolver parte en aula y dejar parte como reforzamiento. Las soluciones están ocultas.</div></div></div>
+
+  <div class="card">
+    <span class="badge">Semana 1 · conceptos y probabilidades</span>
+    <details><summary>Ejercicio 1. Auditoría de un marco de productores</summary>
+      <p>El padrón de una cooperativa contiene 180 registros. Se detectan 8 productores retirados, 11 productores nuevos que aún no figuran y 4 personas registradas dos veces. Identifique los tres problemas del marco y explique qué componente de la inferencia podría verse afectado.</p>
+      <details><summary>Solución</summary><p>8 retirados → <b>sobre-cobertura</b>; 11 nuevos ausentes → <b>sub-cobertura</b>; 4 registros repetidos → <b>duplicación</b>. Los tres alteran las probabilidades de selección/inclusión efectivas y pueden producir sesgo o pérdida de precisión.</p></details>
+    </details>
+    <details><summary>Ejercicio 2. Soporte sin reemplazo</summary>
+      <p>Para N=5 y n=2, determine #(S<sub>n</sub>) y escriba todas las muestras que contienen a la unidad 1. Si el diseño asignara igual probabilidad a cada muestra, ¿cuánto valdría p(s)?</p>
+      <details><summary>Solución</summary><p>#(S<sub>2</sub>)=C(5,2)=10. Con la unidad 1: {1,2}, {1,3}, {1,4}, {1,5}. Bajo igualdad, p(s)=1/10=0.10.</p></details>
+    </details>
+    <details><summary>Ejercicio 3. Inclusión de primer y segundo orden</summary>
+      <p>En el diseño del caso de cacao de la semana 1, calcule π<sub>2</sub>, π<sub>4</sub>, π<sub>24</sub> y Δ<sub>24</sub>.</p>
+      <details><summary>Solución</summary><p>π<sub>2</sub>=0.45; π<sub>4</sub>=0.55; π<sub>24</sub>=0.15; Δ<sub>24</sub>=0.15−(0.45)(0.55)=−0.0975.</p></details>
+    </details>
+    <details><summary>Ejercicio 4. ¿Es probabilística?</summary>
+      <p>Se encuesta a 80 estudiantes que aceptan responder un enlace difundido por redes sociales. No existe lista de todos los estudiantes ni se conocen probabilidades de selección. ¿Puede calificarse la muestra como probabilística bajo la definición del capítulo 2?</p>
+      <details><summary>Solución</summary><p>No. La aleatoriedad percibida o la participación voluntaria no construyen un soporte Q con probabilidades p(s) conocidas de antemano.</p></details>
+    </details>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <span class="badge blue">Semana 2 · estimadores</span>
+    <details><summary>Ejercicio 5. HT: total y factores de expansión</summary>
+      <p>Una muestra contiene tres unidades con y=(15,28,40) y π=(0.30,0.50,0.80). Calcule d<sub>k</sub> y t̂<sub>y,π</sub>. Interprete el mayor factor de expansión.</p>
+      <details><summary>Solución</summary><p>d=(3.3333,2,1.25). t̂=15/0.30+28/0.50+40/0.80=50+56+50=<b>156</b>. La primera unidad representa más unidades poblacionales porque tuvo menor probabilidad de inclusión.</p></details>
+    </details>
+    <details><summary>Ejercicio 6. HT: sesgo conceptual</summary>
+      <p>Un estudiante afirma: “Como mi estimación HT no coincide con el total real en esta muestra, el estimador es sesgado”. ¿Qué error conceptual comete?</p>
+      <details><summary>Solución</summary><p>Confunde <b>error de una realización</b> con <b>sesgo del estimador</b>. El sesgo se define mediante E(T̂)−T sobre el diseño, no por la diferencia observada en una sola muestra.</p></details>
+    </details>
+    <details><summary>Ejercicio 7. HH con reemplazo</summary>
+      <p>Para p=(0.20,0.30,0.50), y=(50,90,140), m=4, se observa la secuencia (3,1,3,2). Calcule t̂<sub>y,p</sub>.</p>
+      <details><summary>Solución</summary><p>Z=(140/0.5,50/0.2,140/0.5,90/0.3)=(280,250,280,300). t̂=(280+250+280+300)/4=<b>277.5</b>.</p></details>
+    </details>
+    <details><summary>Ejercicio 8. ¿HT o HH?</summary>
+      <p>Clasifique y justifique: (a) muestra sin reemplazo con π<sub>k</sub> conocidas; (b) m extracciones independientes con reemplazo y p<sub>k</sub> conocidas; (c) muestra voluntaria sin probabilidades conocidas.</p>
+      <details><summary>Solución</summary><p>(a) HT; (b) HH; (c) ninguno de los dos dentro de la inferencia probabilística basada en diseño, porque faltan probabilidades conocidas.</p></details>
+    </details>
+  </div>
+
+  <div class="card blue" style="margin-top:16px">
+    <span class="badge blue">Reto RStudio · 15 min</span>
+    <h3>Simular el insesgamiento</h3>
+    <p>Repetir muchas veces el diseño y comparar el promedio de estimaciones con el total poblacional. El código siguiente reproduce el caso HT didáctico sin depender de funciones de selección especiales.</p>
+    <div class="codewrap"><button class="copybtn" onclick="copyCode(this)">Copiar</button><pre><code>set.seed(123)
+
+y <- c(12,18,25,30)
+pi <- c(0.45,0.45,0.55,0.55)
+support <- list(c(1,2), c(1,3), c(1,4), c(2,3), c(2,4), c(3,4))
+p <- c(0.10,0.15,0.20,0.20,0.15,0.20)
+
+B <- 10000
+est <- numeric(B)
+for (b in 1:B) {
+  q <- sample(seq_along(support), size=1, prob=p)
+  s <- support[[q]]
+  est[b] <- sum(y[s] / pi[s])
+}
+
+mean(est)   # debe aproximarse a ty = 85
+sd(est)
+sum(y)</code></pre></div>
+  </div>
+</section>
+
+<section id="formulario" class="section pagebreak">
+  <div class="section-title"><div class="num">Σ</div><div><h2>Formulario mínimo de la Unidad 1</h2><div class="lead">Para estudiar y para exigir notación consistente en la PC01.</div></div></div>
+  <div class="formula-grid">
+    <div class="card soft"><h3>Diseño e inclusión</h3><div class="formula">∑<sub>s∈Q</sub>p(s)=1</div><div class="formula">π<sub>k</sub>=∑<sub>s∋k</sub>p(s)</div><div class="formula">π<sub>kl</sub>=∑<sub>s∋k,l</sub>p(s)</div><div class="formula">Δ<sub>kl</sub>=π<sub>kl</sub>−π<sub>k</sub>π<sub>l</sub></div></div>
+    <div class="card soft"><h3>Parámetros</h3><div class="formula">t<sub>y</sub>=∑<sub>U</sub>y<sub>k</sub></div><div class="formula">ȳ<sub>U</sub>=t<sub>y</sub>/N</div><div class="formula">S²<sub>yU</sub>=∑(y<sub>k</sub>−ȳ<sub>U</sub>)²/(N−1)</div></div>
+    <div class="card soft"><h3>Propiedades del estimador</h3><div class="formula">B(T̂)=E(T̂)−T <span class="eqno">(2.1.20)</span></div><div class="formula">ECM(T̂)=Var(T̂)+B²(T̂) <span class="eqno">(2.1.22)</span></div><div class="formula">cve(T̂)=√V̂ar(T̂)/T̂ <span class="eqno">(2.2.1)</span></div></div>
+    <div class="card soft"><h3>HT</h3><div class="formula">t̂<sub>y,π</sub>=∑<sub>S</sub>y<sub>k</sub>/π<sub>k</sub> <span class="eqno">(2.2.2)</span></div><div class="formula">V̂ar<sub>1</sub>=∑∑<sub>S</sub>(Δ<sub>kl</sub>/π<sub>kl</sub>)(y<sub>k</sub>/π<sub>k</sub>)(y<sub>l</sub>/π<sub>l</sub>) <span class="eqno">(2.2.6)</span></div><div class="formula">V̂ar<sub>2</sub>=−½∑∑<sub>S</sub>(Δ<sub>kl</sub>/π<sub>kl</sub>)(y<sub>k</sub>/π<sub>k</sub>−y<sub>l</sub>/π<sub>l</sub>)² <span class="eqno">(2.2.7)</span></div></div>
+    <div class="card soft"><h3>HH</h3><div class="formula">Z<sub>i</sub>=y<sub>kᵢ</sub>/p<sub>kᵢ</sub> <span class="eqno">(2.2.30)</span></div><div class="formula">t̂<sub>y,p</sub>=(1/m)∑Z<sub>i</sub> <span class="eqno">(2.2.34)</span></div><div class="formula">V̂ar(t̂<sub>y,p</sub>)=[1/(m(m−1))]∑(Z<sub>i</sub>−t̂<sub>y,p</sub>)² <span class="eqno">(2.2.37)</span></div></div>
+    <div class="card soft"><h3>Con reemplazo</h3><div class="formula">π<sub>k</sub>=1−(1−p<sub>k</sub>)<sup>m</sup></div><div class="formula">tamaño nominal=m</div><div class="formula">tamaño efectivo ≤ m</div></div>
+  </div>
+  <div class="warn note" style="margin-top:14px"><b>Error que no debe pasar a la siguiente unidad:</b> escribir p<sub>k</sub> donde corresponde π<sub>k</sub>, o tratar p(s), π<sub>k</sub> y p<sub>k</sub> como si fueran intercambiables.</div>
+</section>
+
+<section class="section">
+  <div class="section-title"><div class="num">✓</div><div><h2>Autoevaluación de cierre</h2><div class="lead">Marque una opción y compruebe en el momento.</div></div></div>
+  <div class="quiz-card"><b>1. ¿Cuál es la afirmación correcta?</b><div class="options"><label><input type="radio" name="q1" value="0"> p(s) es la probabilidad de inclusión de una unidad.</label><label><input type="radio" name="q1" value="1"> p(s) es la probabilidad de seleccionar una muestra s del soporte.</label><label><input type="radio" name="q1" value="0"> π<sub>k</sub> solo existe en muestreo con reemplazo.</label></div><div id="f1" class="feedback"></div></div>
+  <div class="quiz-card"><b>2. En un diseño de tamaño fijo n, ¿qué relación debe cumplirse?</b><div class="options"><label><input type="radio" name="q2" value="1"> ∑π<sub>k</sub>=n.</label><label><input type="radio" name="q2" value="0"> ∑π<sub>k</sub>=1.</label><label><input type="radio" name="q2" value="0"> ∑p<sub>k</sub>=n.</label></div><div id="f2" class="feedback"></div></div>
+  <div class="quiz-card"><b>3. ¿Qué estimador usa p<sub>k</sub> por extracción?</b><div class="options"><label><input type="radio" name="q3" value="0"> Horvitz–Thompson.</label><label><input type="radio" name="q3" value="1"> Hansen–Hurwitz.</label><label><input type="radio" name="q3" value="0"> Ninguno.</label></div><div id="f3" class="feedback"></div></div>
+  <button class="action screenonly" onclick="gradeQuiz()">Comprobar</button> <span id="score" style="font-weight:900;margin-left:10px"></span>
+</section>
+
+<div class="footer">
+  <p><b>Uso docente.</b> Los casos agrarios emplean contextos de investigación reales o realistas —incluido cacao—, con valores numéricos reducidos y didácticos para permitir el desarrollo manual completo; no se presentan esos valores como datos oficiales. Los ejemplos “Marco y Lucy” y las funciones de <code>TeachingSampling</code> siguen la estrategia pedagógica del texto de Gutiérrez.</p>
+  <p><b>Referencia principal:</b> Gutiérrez Rojas, H. Andrés (2016). <i>Estrategias de Muestreo. Diseño de encuestas y estimación de parámetros</i>. Ediciones de la U.</p>
+</div>
+</main>
+
+<script>
+function copyCode(btn){
+  const code=btn.nextElementSibling.innerText;
+  navigator.clipboard.writeText(code).then(()=>{const old=btn.innerText;btn.innerText='✓ Copiado';setTimeout(()=>btn.innerText=old,1200)});
+}
+function weightedIndex(weights){
+  let r=Math.random(),a=0; for(let i=0;i<weights.length;i++){a+=weights[i];if(r<=a)return i;} return weights.length-1;
+}
+const htY=[32,34,46,89,35], htPi=[.58,.34,.48,.33,.27], htSupport=[[0,1],[0,2],[0,3],[0,4],[1,2],[1,3],[1,4],[2,3],[2,4],[3,4]], htP=[.13,.20,.15,.10,.15,.04,.02,.06,.07,.08], htTrue=236;
+let htLast=null;
+function htEstimate(s){return s.reduce((acc,k)=>acc+htY[k]/htPi[k],0)}
+function renderHT(s=null,label=''){const c=document.getElementById('htCanvas'),x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.font='18px Segoe UI';x.fillStyle='#1d2730';x.fillText('Población finita U · caso cacao',26,34);const start=100,gap=205;for(let k=0;k<5;k++){const cx=start+k*gap,cy=120;const sel=s&&s.includes(k);x.beginPath();x.arc(cx,cy,40,0,Math.PI*2);x.fillStyle=sel?'#0b6b4f':'#eaf7f2';x.fill();x.lineWidth=3;x.strokeStyle=sel?'#064c39':'#9acaba';x.stroke();x.fillStyle=sel?'#fff':'#1d2730';x.textAlign='center';x.font='700 17px Segoe UI';x.fillText('k='+(k+1),cx,114);x.font='14px Segoe UI';x.fillText('y='+htY[k]+'  π='+htPi[k].toFixed(2),cx,138)}x.textAlign='left';x.fillStyle='#5e6b75';x.font='15px Segoe UI';x.fillText(label,25,220)}
+function drawHT(){const q=weightedIndex(htP),s=htSupport[q],est=htEstimate(s);htLast=s;renderHT(s,'Muestra sorteada: {'+s.map(i=>i+1).join(', ')+'} · p(s)='+htP[q].toFixed(2));document.getElementById('htResult').innerHTML=`<b>t̂<sub>y,π</sub> = ${est.toFixed(3)}</b> · total poblacional didáctico = ${htTrue} · error de esta realización = ${(est-htTrue).toFixed(3)}. La discrepancia de una muestra no implica sesgo.`}
+function simHT(B){let a=0;for(let b=0;b<B;b++){const q=weightedIndex(htP);a+=htEstimate(htSupport[q])}const m=a/B;renderHT(htLast,`Promedio de ${B} estimaciones = ${m.toFixed(3)}; t_y = ${htTrue}`);document.getElementById('htResult').innerHTML=`Tras <b>${B} repeticiones</b>, promedio de t̂<sub>y,π</sub> = <b>${m.toFixed(3)}</b>. Al aumentar B, el promedio tiende a ${htTrue}, coherente con E(t̂<sub>y,π</sub>)=t<sub>y</sub>.`}
+function resetHT(){htLast=null;renderHT();document.getElementById('htResult').innerHTML='Población didáctica de cacao y=(32,34,46,89,35), t<sub>y</sub>=236. Diseño de tamaño fijo n=2 con diez muestras posibles.'}
+
+const hhY=[32,34,46,89,35],hhPk=[.25,.25,.125,.125,.25],hhM=3,hhTrue=236;let hhLast=null;
+function oneHH(){let s=[];for(let i=0;i<hhM;i++)s.push(weightedIndex(hhPk));return s}
+function hhEstimate(s){return s.reduce((acc,k)=>acc+hhY[k]/hhPk[k],0)/hhM}
+function renderHH(s=null,label=''){const c=document.getElementById('hhCanvas'),x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.fillStyle='#1d2730';x.font='18px Segoe UI';x.fillText('Extracciones con reemplazo · caso cacao',26,34);if(!s){x.fillStyle='#5e6b75';x.font='16px Segoe UI';x.fillText('Pulse “Sortear m=3” para observar repeticiones.',26,92);return}const gap=285,start=145;for(let i=0;i<s.length;i++){const k=s[i],cx=start+i*gap,cy=120;x.beginPath();x.roundRect(cx-90,cy-42,180,84,14);x.fillStyle='#eef5ff';x.fill();x.strokeStyle='#7da2d6';x.lineWidth=2;x.stroke();x.textAlign='center';x.fillStyle='#1d2730';x.font='700 17px Segoe UI';x.fillText('i='+(i+1)+' → unidad '+(k+1),cx,110);x.font='15px Segoe UI';x.fillText('y='+hhY[k]+' · p='+hhPk[k].toFixed(3),cx,137)}x.textAlign='left';x.fillStyle='#5e6b75';x.font='15px Segoe UI';x.fillText(label,25,220)}
+function drawHH(){const s=oneHH(),est=hhEstimate(s);hhLast=s;renderHH(s,'Secuencia: ('+s.map(i=>i+1).join(', ')+')');document.getElementById('hhResult').innerHTML=`Secuencia <b>(${s.map(i=>i+1).join(', ')})</b> · t̂<sub>y,p</sub> = <b>${est.toFixed(3)}</b>. Si una unidad se repite, sus extracciones permanecen en la suma de HH.`}
+function simHH(B){let a=0;for(let b=0;b<B;b++)a+=hhEstimate(oneHH());let m=a/B;renderHH(hhLast,`Promedio de ${B} estimaciones = ${m.toFixed(3)}; t_y = ${hhTrue}`);document.getElementById('hhResult').innerHTML=`Tras <b>${B} repeticiones</b>, promedio de t̂<sub>y,p</sub> = <b>${m.toFixed(3)}</b>. Con más repeticiones se aproxima al total ${hhTrue}.`}
+function resetHH(){hhLast=null;renderHH();document.getElementById('hhResult').innerHTML='Población didáctica de cacao y=(32,34,46,89,35), t<sub>y</sub>=236; p=(0.25,0.25,0.125,0.125,0.25), m=3.'}
+function drawArrow(x, x1,y1,x2,y2,color='#7da2d6'){
+  x.strokeStyle=color; x.fillStyle=color; x.lineWidth=3;
+  x.beginPath(); x.moveTo(x1,y1); x.lineTo(x2,y2); x.stroke();
+  const ang=Math.atan2(y2-y1,x2-x1),len=10;
+  x.beginPath(); x.moveTo(x2,y2);
+  x.lineTo(x2-len*Math.cos(ang-Math.PI/6), y2-len*Math.sin(ang-Math.PI/6));
+  x.lineTo(x2-len*Math.cos(ang+Math.PI/6), y2-len*Math.sin(ang+Math.PI/6));
+  x.closePath(); x.fill();
+}
+function box(x,px,py,w,h,title,lines,bg='#ffffff',bd='#9eb0ba'){
+  x.beginPath(); x.roundRect(px,py,w,h,16); x.fillStyle=bg; x.fill(); x.strokeStyle=bd; x.lineWidth=2; x.stroke();
+  x.fillStyle='#1d2730'; x.font='700 16px Segoe UI'; x.fillText(title,px+16,py+25);
+  x.font='14px Segoe UI';
+  lines.forEach((t,i)=>x.fillText(t,px+16,py+50+i*20));
+}
+function drawConceptCanvas(){
+  const c=document.getElementById('conceptCanvas'); if(!c) return;
+  const x=c.getContext('2d'); x.clearRect(0,0,c.width,c.height);
+  x.fillStyle='#1d2730'; x.font='18px Segoe UI'; x.fillText('Ruta conceptual de la semana 1',24,28);
+  box(x,25,70,145,110,'1. Población U',['¿A quién estudio?','N unidades'], '#eef8f4','#8fc8b5');
+  box(x,195,70,145,110,'2. Marco',['Lista, padrón,','registro, mapa'], '#fff8e9','#e2c977');
+  box(x,365,70,145,110,'3. Soporte Q',['Todas las muestras','posibles'], '#eef5ff','#9bb7e8');
+  box(x,535,70,145,110,'4. Diseño p(s)',['Asigna prob.','a cada muestra'], '#f4efff','#b8a4df');
+  box(x,705,70,145,110,'5. Muestra s',['La realización','observada'], '#fff1f1','#e4aaaa');
+  box(x,875,70,145,110,'6. Inclusión',['πk, πkl, Δkl'], '#eef8f4','#8fc8b5');
+  for(let i=0;i<5;i++) drawArrow(x,170+i*170,125,195+i*170,125,'#6da39a');
+  x.fillStyle='#5e6b75'; x.font='14px Segoe UI';
+  x.fillText('Si el marco está mal, el resto del proceso se debilita.',30,230);
+  x.fillText('Si el diseño no define probabilidades, no hay base formal para la inferencia.',380,230);
+}
+function drawEstimatorCanvas(){
+  const c=document.getElementById('estimatorCanvas'); if(!c) return;
+  const x=c.getContext('2d'); x.clearRect(0,0,c.width,c.height);
+  x.fillStyle='#1d2730'; x.font='18px Segoe UI'; x.fillText('Ruta de estimación de la semana 2',24,28);
+  box(x,40,70,180,105,'Dato poblacional',['yk es fijo','(no aleatorio)'], '#eef8f4','#8fc8b5');
+  box(x,250,70,180,105,'Muestra S',['cambia de un','sorteo a otro'], '#fff8e9','#e2c977');
+  box(x,460,70,180,105,'Peso dk',['dk = 1/πk','expansión'], '#eef5ff','#9bb7e8');
+  box(x,670,70,170,105,'Estimador HT',['Σ yk/πk'], '#f4efff','#b8a4df');
+  box(x,865,70,160,105,'Precisión',['Var, EE, cve'], '#fff1f1','#e4aaaa');
+  for(let i=0;i<4;i++) drawArrow(x,220+i*210,122,250+i*210,122,'#6da39a');
+  x.fillStyle='#5e6b75'; x.font='14px Segoe UI';
+  x.fillText('Interpretación: una unidad con menor πk representa a más unidades, por eso recibe mayor peso.',40,225);
+  x.fillText('La varianza describe cuánto cambiaría el estimador si repitiéramos el muestreo muchas veces.',40,248);
+}
+function drawVarCanvas(mode='rounded'){
+  const c=document.getElementById('varCanvas');
+  if(!c) return;
+  const x=c.getContext('2d');
+  x.clearRect(0,0,c.width,c.height);
+
+  const a=32/0.58, b=34/0.34;
+  const d11=0.42, d22=0.66;
+  const d12= mode==='rounded' ? -0.52 : (0.13-0.58*0.34)/0.13;
+  const d21= mode==='rounded' ? -0.52 : (0.13-0.34*0.58)/0.13;
+
+  const vals=[
+    {id:'(1,1)', coef:d11, left:'32/0.58', right:'32/0.58', value:d11*a*a, bg:'#e7f6ef', bd:'#8fc8b5'},
+    {id:'(1,2)', coef:d12, left:'32/0.58', right:'34/0.34', value:d12*a*b, bg:'#fff0f0', bd:'#e1aaaa'},
+    {id:'(2,1)', coef:d21, left:'34/0.34', right:'32/0.58', value:d21*b*a, bg:'#fff0f0', bd:'#e1aaaa'},
+    {id:'(2,2)', coef:d22, left:'34/0.34', right:'34/0.34', value:d22*b*b, bg:'#eaf3ff', bd:'#9bb7e8'}
+  ];
+
+  x.fillStyle='#1d2730';
+  x.font='700 18px Segoe UI';
+  x.fillText(mode==='rounded' ? 'Cálculo con el redondeo usado en el libro' : 'Cálculo conservando todos los decimales',30,32);
+  x.fillStyle='#5e6b75';
+  x.font='14px Segoe UI';
+  x.fillText('Cada tarjeta muestra un término de la doble suma.',30,56);
+
+  const positions=[[70,82],[535,82],[70,178],[535,178]];
+  const w=395,h=78;
+  vals.forEach((v,i)=>{
+    const [px,py]=positions[i];
+    x.beginPath();
+    x.roundRect(px,py,w,h,14);
+    x.fillStyle=v.bg; x.fill();
+    x.strokeStyle=v.bd; x.lineWidth=2; x.stroke();
+
+    x.fillStyle='#1d2730';
+    x.font='700 16px Segoe UI';
+    x.fillText('Término '+v.id,px+16,py+24);
+    x.font='13px Segoe UI';
+    const coefTxt = mode==='rounded' ? v.coef.toFixed(2) : v.coef.toFixed(6);
+    x.fillText(coefTxt+' × ('+v.left+') × ('+v.right+')',px+16,py+48);
+    x.font='700 14px Segoe UI';
+    x.fillText('Aporte = '+v.value.toFixed(2),px+250,py+48);
+  });
+
+  const total=vals.reduce((acc,v)=>acc+v.value,0);
+  const msg = mode==='rounded' ? `Suma aproximada = ${total.toFixed(2)} ≈ 2140` : `Suma con decimales completos = ${total.toFixed(4)}`;
+  document.getElementById('varResult').innerHTML = `<b>${msg}</b>. `+
+    `Aportes: (1,1)=${vals[0].value.toFixed(2)}, (1,2)=${vals[1].value.toFixed(2)}, `+
+    `(2,1)=${vals[2].value.toFixed(2)}, (2,2)=${vals[3].value.toFixed(2)}.`;
+}
+function gradeQuiz(){let score=0;for(let q=1;q<=3;q++){let c=document.querySelector(`input[name=q${q}]:checked`),f=document.getElementById('f'+q);if(!c){f.textContent='Seleccione una alternativa.';f.style.color='#8f6500';continue}if(c.value==='1'){score++;f.textContent='✓ Correcto';f.style.color='#0b6b4f'}else{f.textContent='✗ Revise la distinción entre diseño, inclusión y selección.';f.style.color='#b63d3d'}}document.getElementById('score').textContent=`Puntaje: ${score}/3`}
+window.addEventListener('load',()=>{resetHT();resetHH();drawVarCanvas('rounded');drawConceptCanvas();drawEstimatorCanvas()});
+</script>
+</body>
+</html>

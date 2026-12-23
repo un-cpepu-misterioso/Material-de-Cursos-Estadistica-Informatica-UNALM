@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Repaso Medio Curso - Estrategias de Muestreo</title>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+:root{
+  --green:#0b5d3b; --green2:#137a50; --gold:#d7a92f; --soft:#f4f8f6; --ink:#1d2939; --muted:#667085; --card:#ffffff; --red:#b42318; --blue:#175cd3;
+}
+*{box-sizing:border-box} body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:linear-gradient(135deg,#edf7f1,#fff8e6);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(135deg,var(--green),#083d28);color:white;padding:36px 24px;text-align:center;position:relative;overflow:hidden}
+header:before{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;background:rgba(215,169,47,.22);border-radius:50%}
+header h1{margin:0;font-size:2.1rem} header p{margin:10px auto 0;max-width:900px;font-size:1.05rem;color:#e8fff3}
+nav{position:sticky;top:0;z-index:5;background:white;border-bottom:1px solid #e5e7eb;padding:10px 14px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+nav a{text-decoration:none;color:var(--green);font-weight:700;border:1px solid #d0d5dd;border-radius:999px;padding:8px 14px;background:#fff}
+nav a:hover{background:var(--green);color:white}
+main{max-width:1160px;margin:24px auto;padding:0 18px 40px}
+.section{background:rgba(255,255,255,.78);border:1px solid #e6e9ef;border-radius:24px;padding:24px;margin:22px 0;box-shadow:0 12px 32px rgba(16,24,40,.08)}
+h2{color:var(--green);font-size:1.75rem;margin:0 0 12px;border-left:8px solid var(--gold);padding-left:12px} h3{color:#084c32;margin-top:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}.card{background:var(--card);border:1px solid #e5e7eb;border-radius:18px;padding:18px;box-shadow:0 8px 20px rgba(16,24,40,.06)}
+.card b{color:var(--green)}.badge{display:inline-block;background:#e9f7ef;color:var(--green);border:1px solid #b7e1c6;padding:4px 10px;border-radius:999px;font-weight:700;font-size:.86rem;margin:4px 4px 4px 0}.warn{background:#fff4e5;border-left:6px solid var(--gold);padding:14px;border-radius:14px}.danger{background:#fff1f0;border-left:6px solid var(--red);padding:14px;border-radius:14px}.blue{background:#eef4ff;border-left:6px solid var(--blue);padding:14px;border-radius:14px}
+table{width:100%;border-collapse:collapse;background:white;border-radius:14px;overflow:hidden;margin:12px 0}th{background:var(--green);color:white;text-align:left}th,td{padding:10px 12px;border-bottom:1px solid #edf0f3;text-align:center}td:first-child,th:first-child{text-align:left}tr:hover td{background:#fbfdfc}
+.formula{background:#0b1f16;color:white;border-radius:18px;padding:16px;margin:12px 0;overflow:auto}.formula .label{color:#f7d978;font-weight:800;margin-bottom:6px}.mini{font-size:.95rem;color:var(--muted)}
+.exercise{border:2px dashed #c7d7cc;background:#fcfffd;border-radius:20px;padding:18px;margin-top:18px}.exercise h3{margin-top:0;color:#0b5d3b}.pill{display:inline-block;background:var(--gold);color:#2e2400;border-radius:999px;padding:4px 10px;font-weight:800;margin-right:6px}.answer{display:none;background:#f6fef9;border:1px solid #abefc6;border-radius:14px;padding:14px;margin-top:10px}.btn{border:none;background:var(--green);color:white;border-radius:12px;padding:10px 14px;font-weight:800;cursor:pointer}.btn:hover{background:var(--green2)}
+.compare td:nth-child(2){font-weight:700;color:var(--green)} footer{text-align:center;color:#667085;padding:20px}
+.kicker{font-weight:800;color:var(--gold);letter-spacing:.04em;text-transform:uppercase}.two{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}@media(max-width:850px){.two{grid-template-columns:1fr}header h1{font-size:1.6rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">Curso: Estrategias de Muestreo</div>
+  <h1>Repaso para Examen de Medio Curso</h1>
+  <p>Capítulo 4: diseños con probabilidades proporcionales y Capítulo 5: muestreo estratificado. Material con resumen teórico, ejemplos guiados y ejercicios de aplicación.</p>
+</header>
+<nav>
+  <a href="#base">Conceptos base</a><a href="#poisson">Poisson</a><a href="#ppt">PPT</a><a href="#pipt">πPT</a><a href="#estratificado">Estratificado</a><a href="#comparacion">Comparación</a><a href="#ejercicios">Ejercicios integradores</a>
+</nav>
+<main>
+<section class="section" id="base">
+<h2>1. Antes de empezar: ¿qué debe mirar el estudiante?</h2>
+<div class="grid">
+<div class="card"><b>Variable de interés \(y_k\)</b><p>Es lo que se desea estimar en la población: ingresos, ventas, producción, número de empleados, captura, gasto, etc.</p><p class="mini">Ejemplo: producción de papa por región.</p></div>
+<div class="card"><b>Variable auxiliar \(x_k\)</b><p>Información conocida para todas las unidades antes de muestrear. Debe estar relacionada con \(y_k\) y sirve para asignar probabilidades.</p><p class="mini">Ejemplo: hectáreas sembradas para estimar producción.</p></div>
+<div class="card"><b>Probabilidad de selección \(p_k\)</b><p>Se usa en diseños con reemplazo como PPT. Representa la probabilidad de que una unidad sea seleccionada en una extracción.</p></div>
+<div class="card"><b>Probabilidad de inclusión \(\pi_k\)</b><p>Es la probabilidad de que la unidad aparezca al menos una vez o pertenezca a la muestra. Se usa en HT, Poisson y πPT.</p></div>
+</div>
+<div class="warn"><b>Regla de oro:</b> si el diseño da probabilidades desiguales, el estimador debe respetarlas. No se promedia “simplemente” como si todas las unidades pesaran igual.</div>
+</section>
+<section class="section" id="poisson">
+<h2>2. Diseño de muestreo de Poisson</h2>
+<div class="two"><div>
+<h3>Resumen teórico</h3>
+<p>En el diseño Poisson, cada unidad de la población se selecciona de forma <b>independiente</b>. Cada unidad tiene una probabilidad de inclusión propia \(\pi_k\), normalmente definida usando información auxiliar.</p>
+<div class="formula"><div class="label">Indicador de inclusión</div>\[ I_k \sim Bernoulli(\pi_k) \]</div>
+<div class="formula"><div class="label">Estimador de Horvitz-Thompson</div>\[ \hat{t}_{HT}=\sum_{k\in s}\frac{y_k}{\pi_k} \]</div>
+<p><span class="badge">Tamaño de muestra aleatorio</span><span class="badge">Selección independiente</span><span class="badge">Usa \(\pi_k\)</span></p>
+<div class="danger"><b>Cuidado:</b> en Poisson no se fija exactamente el tamaño de muestra. El tamaño esperado sí es \(E(n)=\sum_U \pi_k\).</div>
+</div><div class="card">
+<h3>Ejemplo guiado</h3><p>Una municipalidad desea estimar el total de ventas de 4 mercados. Como algunos mercados son más grandes, se les asigna mayor \(\pi_k\).</p>
+<table><tr><th>Mercado</th><th>\(\pi_k\)</th><th>Ventas \(y_k\)</th></tr><tr><td>A</td><td>0.20</td><td>500</td></tr><tr><td>B</td><td>0.30</td><td>700</td></tr><tr><td>C</td><td>0.40</td><td>900</td></tr><tr><td>D</td><td>0.50</td><td>1200</td></tr></table>
+<p>Si salen B y D:</p><p>\[\hat{t}_{HT}=\frac{700}{0.30}+\frac{1200}{0.50}=4733.33\]</p></div></div>
+<div class="exercise"><h3><span class="pill">Ejercicio 1</span> Aplicación Poisson</h3><p>Una empresa agroindustrial desea estimar el total de producción de 5 parcelas. La probabilidad de inclusión fue construida usando como variable auxiliar las hectáreas sembradas.</p><table><tr><th>Parcela</th><th>\(\pi_k\)</th><th>Producción \(y_k\)</th></tr><tr><td>1</td><td>0.25</td><td>80</td></tr><tr><td>2</td><td>0.35</td><td>120</td></tr><tr><td>3</td><td>0.40</td><td>150</td></tr><tr><td>4</td><td>0.50</td><td>210</td></tr><tr><td>5</td><td>0.30</td><td>100</td></tr></table><p>La muestra seleccionada fue: parcelas 2, 3 y 4.</p><ol><li>Estime el total poblacional con HT.</li><li>Calcule el tamaño esperado de muestra.</li><li>Explique por qué el tamaño real puede ser diferente al tamaño esperado.</li></ol><button class="btn" onclick="toggle('a1')">Mostrar solución breve</button><div class="answer" id="a1"><p>\(\hat{t}_{HT}=120/0.35+150/0.40+210/0.50=1137.86\). El tamaño esperado es \(0.25+0.35+0.40+0.50+0.30=1.80\). El tamaño real fue 3 porque cada unidad entra de forma independiente.</p></div></div>
+</section>
+<section class="section" id="ppt">
+<h2>3. Diseño PPT: probabilidad proporcional al tamaño</h2>
+<div class="two"><div>
+<h3>Resumen teórico</h3><p>El diseño PPT suele trabajarse con <b>reemplazo</b>. En cada extracción, la unidad \(k\) se selecciona con probabilidad proporcional a su tamaño auxiliar \(x_k\).</p>
+<div class="formula"><div class="label">Probabilidad de selección</div>\[ p_k=\frac{x_k}{\sum_{U}x_k} \]</div>
+<div class="formula"><div class="label">Estimador de Hansen-Hurwitz</div>\[ \hat{t}_{HH}=\frac{1}{m}\sum_{j=1}^{m}\frac{y_{s_j}}{p_{s_j}} \]</div>
+<p><span class="badge">Con reemplazo</span><span class="badge">Puede repetirse</span><span class="badge">Usa \(p_k\)</span><span class="badge">Variable auxiliar \(x_k\)</span></p>
+<div class="blue"><b>Lectura docente:</b> si \(x_k\) está muy relacionada con \(y_k\), PPT puede mejorar mucho la precisión.</div>
+</div><div class="card"><h3>Ejemplo guiado</h3><p>Se desea estimar la captura total de embarcaciones. La capacidad de bodega \(x_k\) es conocida y se usa como variable auxiliar.</p><table><tr><th>Emb.</th><th>\(x_k\)</th><th>\(y_k\)</th><th>\(p_k\)</th></tr><tr><td>1</td><td>10</td><td>85</td><td>0.10</td></tr><tr><td>2</td><td>20</td><td>150</td><td>0.20</td></tr><tr><td>3</td><td>30</td><td>250</td><td>0.30</td></tr><tr><td>4</td><td>40</td><td>320</td><td>0.40</td></tr></table><p>Si la muestra con reemplazo es 4 y 3:</p><p>\[\hat{t}_{HH}=\frac{1}{2}\left(\frac{320}{0.40}+\frac{250}{0.30}\right)=816.67\]</p></div></div>
+<div class="exercise"><h3><span class="pill">Ejercicio 2</span> Aplicación PPT</h3><p>Una empresa logística desea estimar el total de paquetes despachados por sus sedes. Usa como variable auxiliar el número de trabajadores.</p><table><tr><th>Sede</th><th>Trabajadores \(x_k\)</th><th>Paquetes \(y_k\)</th></tr><tr><td>A</td><td>12</td><td>950</td></tr><tr><td>B</td><td>18</td><td>1400</td></tr><tr><td>C</td><td>30</td><td>2600</td></tr><tr><td>D</td><td>40</td><td>3300</td></tr></table><p>Se selecciona una muestra PPT con reemplazo de tamaño \(m=3\): C, D y D.</p><ol><li>Calcule \(p_k\).</li><li>Estime el total con Hansen-Hurwitz.</li><li>Explique por qué D puede aparecer dos veces.</li></ol><button class="btn" onclick="toggle('a2')">Mostrar solución breve</button><div class="answer" id="a2"><p>\(\sum x=100\). Entonces: \(p_A=0.12\), \(p_B=0.18\), \(p_C=0.30\), \(p_D=0.40\). \(\hat{t}_{HH}=\frac{1}{3}(2600/0.30+3300/0.40+3300/0.40)=8388.89\). D puede repetirse porque el diseño es con reemplazo.</p></div></div>
+</section>
+<section class="section" id="pipt">
+<h2>4. Diseño πPT: probabilidades de inclusión proporcionales al tamaño</h2>
+<div class="two"><div>
+<h3>Resumen teórico</h3><p>En πPT, la probabilidad de inclusión de cada unidad \(\pi_k\) es proporcional a una variable auxiliar positiva \(x_k\). Usualmente se trabaja <b>sin reemplazo</b>.</p>
+<div class="formula"><div class="label">Probabilidad de inclusión ideal</div>\[ \pi_k=\frac{n x_k}{\sum_U x_k} \]</div>
+<div class="formula"><div class="label">Estimador HT</div>\[ \hat{t}_{HT}=\sum_{k\in s}\frac{y_k}{\pi_k} \]</div>
+<p><span class="badge">Sin reemplazo</span><span class="badge">Usa \(\pi_k\)</span><span class="badge">\(\sum \pi_k=n\)</span></p>
+<div class="danger"><b>Detalle que no debe escaparse:</b> si alguna \(\pi_k>1\), no puede ser probabilidad. Esa unidad se trata como inclusión forzosa y se recalculan las demás.</div>
+</div><div class="card"><h3>Ejemplo guiado</h3><table><tr><th>Centro</th><th>\(x_k\)</th><th>\(y_k\)</th></tr><tr><td>A</td><td>10</td><td>900</td></tr><tr><td>B</td><td>20</td><td>1600</td></tr><tr><td>C</td><td>30</td><td>2500</td></tr><tr><td>D</td><td>40</td><td>3300</td></tr></table><p>Con \(n=2\), \(\sum x=100\):</p><p>\[\pi_A=0.20,\ \pi_B=0.40,\ \pi_C=0.60,\ \pi_D=0.80\]</p><p>Si salen C y D:</p><p>\[\hat{t}_{HT}=2500/0.60+3300/0.80=8291.67\]</p></div></div>
+<div class="exercise"><h3><span class="pill">Ejercicio 3</span> Aplicación πPT</h3><p>Una encuesta a empresas busca estimar el total de ingresos. Se usa como variable auxiliar el número de empleados.</p><table><tr><th>Empresa</th><th>Empleados \(x_k\)</th><th>Ingresos \(y_k\)</th></tr><tr><td>A</td><td>8</td><td>300</td></tr><tr><td>B</td><td>12</td><td>500</td></tr><tr><td>C</td><td>20</td><td>900</td></tr><tr><td>D</td><td>25</td><td>1100</td></tr><tr><td>E</td><td>35</td><td>1600</td></tr></table><p>Se desea seleccionar \(n=2\). La muestra observada fue D y E.</p><ol><li>Calcule \(\pi_k\).</li><li>Verifique \(\sum \pi_k=n\).</li><li>Estime el total con HT.</li><li>Explique la diferencia entre \(p_k\) de PPT y \(\pi_k\) de πPT.</li></ol><button class="btn" onclick="toggle('a3')">Mostrar solución breve</button><div class="answer" id="a3"><p>\(\sum x=100\). \(\pi_A=0.16\), \(\pi_B=0.24\), \(\pi_C=0.40\), \(\pi_D=0.50\), \(\pi_E=0.70\). Suman 2. \(\hat{t}_{HT}=1100/0.50+1600/0.70=4485.71\). En PPT, \(p_k\) es probabilidad por extracción; en πPT, \(\pi_k\) es probabilidad de pertenecer a la muestra.</p></div></div>
+</section>
+<section class="section" id="estratificado">
+<h2>5. Muestreo estratificado</h2>
+<div class="two"><div>
+<h3>Resumen teórico</h3><p>El muestreo estratificado divide la población en grupos llamados <b>estratos</b>. Dentro de cada estrato se selecciona una muestra, usualmente por MAS. La idea es que los elementos dentro del estrato sean parecidos y los estratos sean diferentes entre sí.</p>
+<div class="formula"><div class="label">Peso del estrato</div>\[ W_h=\frac{N_h}{N} \]</div>
+<div class="formula"><div class="label">Media estratificada</div>\[ \hat{\bar{Y}}_{st}=\sum_{h=1}^{H} W_h\bar{y}_h \]</div>
+<div class="formula"><div class="label">Total estratificado</div>\[ \hat{t}_{st}=\sum_{h=1}^{H} N_h\bar{y}_h \]</div>
+<div class="formula"><div class="label">Varianza estimada de la media, con MAS en cada estrato</div>\[ \hat{V}(\hat{\bar{Y}}_{st})=\sum_{h=1}^{H} W_h^2\left(1-\frac{n_h}{N_h}\right)\frac{s_h^2}{n_h} \]</div>
+<p><span class="badge">Capítulo 5</span><span class="badge">Estratos</span><span class="badge">Pesos \(W_h\)</span><span class="badge">Mejora precisión</span></p>
+</div><div class="card"><h3>Ejemplo guiado</h3><p>Una universidad desea estimar el gasto mensual. Se separa por tipo de estudiante.</p><table><tr><th>Estrato</th><th>\(N_h\)</th><th>\(\bar{y}_h\)</th></tr><tr><td>Becados</td><td>120</td><td>420</td></tr><tr><td>No becados</td><td>300</td><td>680</td></tr><tr><td>Residentes</td><td>80</td><td>900</td></tr></table><p>\(N=500\). Entonces:</p><p>\[\hat{\bar{Y}}_{st}=0.24(420)+0.60(680)+0.16(900)=652.8\]</p><p>\[\hat{t}_{st}=500(652.8)=326400\]</p></div></div>
+<div class="warn"><b>Detalle clave para el examen:</b> no todos los estratos pesan igual. Pesa más el estrato con mayor \(N_h\), no necesariamente el que tiene mayor \(\bar{y}_h\).</div>
+<div class="exercise"><h3><span class="pill">Ejercicio 4</span> Aplicación estratificada</h3><p>Una entidad desea estimar el gasto promedio mensual en servicios digitales. La población se divide en tres estratos.</p><table><tr><th>Estrato</th><th>\(N_h\)</th><th>\(n_h\)</th><th>\(\bar{y}_h\)</th><th>\(s_h^2\)</th></tr><tr><td>Jóvenes</td><td>400</td><td>40</td><td>55</td><td>100</td></tr><tr><td>Adultos</td><td>500</td><td>50</td><td>80</td><td>144</td></tr><tr><td>Adultos mayores</td><td>100</td><td>10</td><td>45</td><td>64</td></tr></table><ol><li>Calcule los pesos \(W_h\).</li><li>Estime la media poblacional.</li><li>Estime el total poblacional.</li><li>Estime la varianza de la media estratificada.</li><li>Interprete qué estrato influye más en el promedio final.</li></ol><button class="btn" onclick="toggle('a4')">Mostrar solución breve</button><div class="answer" id="a4"><p>\(N=1000\). Pesos: 0.4, 0.5, 0.1. Media: \(0.4(55)+0.5(80)+0.1(45)=66.5\). Total: \(1000(66.5)=66500\). Varianza: \(0.4^2(1-40/400)100/40+0.5^2(1-50/500)144/50+0.1^2(1-10/100)64/10=1.055\) aprox. El estrato adultos influye más porque tiene mayor peso y media alta.</p></div></div>
+</section>
+<section class="section" id="comparacion">
+<h2>6. Comparación rápida para no confundirse</h2>
+<table class="compare"><tr><th>Diseño</th><th>¿Qué probabilidad usa?</th><th>Variable auxiliar</th><th>Reemplazo</th><th>Estimador típico</th><th>Frase docente</th></tr><tr><td>Poisson</td><td>\(\pi_k\)</td><td>Puede usarse para construir \(\pi_k\)</td><td>No se piensa como extracciones; inclusión independiente</td><td>HT</td><td>“Cada unidad decide sola”</td></tr><tr><td>PPT</td><td>\(p_k=x_k/\sum x_k\)</td><td>Sí, \(x_k\)</td><td>Con reemplazo</td><td>Hansen-Hurwitz</td><td>“Los grandes pueden salir varias veces”</td></tr><tr><td>πPT</td><td>\(\pi_k=n x_k/\sum x_k\)</td><td>Sí, \(x_k\)</td><td>Generalmente sin reemplazo</td><td>HT</td><td>“Los grandes tienen mayor inclusión”</td></tr><tr><td>Estratificado</td><td>Dentro de cada estrato, depende del diseño</td><td>Variable de estratificación</td><td>Usualmente MAS sin reemplazo por estrato</td><td>Media/total estratificado</td><td>“Dividir mejora precisión”</td></tr></table>
+</section>
+<section class="section" id="ejercicios">
+<h2>7. Ejercicios integradores para repaso</h2>
+<div class="grid">
+<div class="exercise"><h3>Integrador A: identifica el diseño</h3><p>Indique si corresponde a Poisson, PPT, πPT o estratificado:</p><ol><li>Se seleccionan empresas con probabilidad proporcional a sus ventas y una empresa puede repetirse.</li><li>Se divide la población en urbano, periurbano y rural.</li><li>Cada unidad entra de forma independiente con probabilidad \(\pi_k\).</li><li>Se busca que \(\sum \pi_k=n\) y que \(\pi_k\) sea proporcional a \(x_k\).</li></ol></div>
+<div class="exercise"><h3>Integrador B: error común</h3><p>Un estudiante usa \(\bar{y}=(55+80+45)/3\) en un problema estratificado con \(N_h\) diferentes. Explique por qué está mal y cuál sería la forma correcta.</p></div>
+<div class="exercise"><h3>Integrador C: variable auxiliar</h3><p>Para estimar producción agrícola, proponga una variable auxiliar adecuada y explique por qué ayudaría en PPT o πPT.</p></div>
+</div>
+</section>
+</main>
+<footer>Material preparado para clase práctica — Estrategias de Muestreo — Prof. Denise Chalan</footer>
+<script>function toggle(id){const el=document.getElementById(id);el.style.display=el.style.display==='block'?'none':'block';}</script>
+</body>
+</html>
