@@ -1,0 +1,35 @@
+dir: Muestra los archivos que hay en la dirección de la carpeta elegida.
+ d: directory
+ a: archivo
+ r: lectura
+ h: hidden
+ s: system file
+ l: enlace
+
+
+cd *carpeta*: Cambia la dirección de la carpeta elegida:
+ ..: Vuelve a la carpeta anterior.
+
+mkdir NombreDeCarpeta: Crea una carpeta nueva con nombre "NombreDeCarpeta".
+
+echo *Texto*: Imprime lo que dice en *Texto*.
+
+echo *Texto* > *archivo*.txt: Guarda lo que dice en *Texto* en un archivo de texto llamado *archivo*.
+
+echo *Texto* >> *archivo*.txt: Añade lo que dice en *Texto* a un archivo de texto ya existente llamado *archivo*.
+
+start *archivo*: Abre el archivo con nombre *archivo* (con formato escrito) en la carpeta elegida
+
+type *archivo*: Imprime lo que hay en el archivo con nombre *archivo* (con formato escrito).
+
+EJM:
+
+for ($i = 1; $i -le 100; $i++) {mkdir Carpeta$i} CREA 100 CARPETAS A LA VEZ CON NOMBRE Carpeta1; Carpeta2;...; Carpeta100
+
+tree: Muestra todas las subcarpetas que están en la dirección de la carpeta elegida.
+
+ls: Muestra los archivos de la dirección de la carpeta elegida
+
+cp *archivo1* .\*destino*: Copia el archivo con nombre *archivo1* en la dirección con nombre *destino*.
+
+diff (Get-Content *archivo1*) (Get-Content *archivo2*): Compara 2 archivos llamados *archivo1* y *archivo2* ubicados en la carpeta elegida.

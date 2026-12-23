@@ -1,0 +1,6 @@
+Ana,18
+Luis,12
+Carla,9
+Miguel,15
+Patty,11
+Nico,7

@@ -1,0 +1,32 @@
+*Funciones del WindowsBashShell también se pueden utilizar*
+
+git init: Establece el repositorio en la carpeta escogida (Working Directory: Carpeta, Repositorio está contenido en esa carpeta)
+Cuando se establece el repositorio en una carpeta, los archivos de la carpeta automáticamente van al repositorio.
+
+git add "ARCHIVO1" "ARCHIVO2" ...: Añade archivos de la carpeta al repositorio
+
+ - git add _: Añade TODOS los archivos que se encuentran en la carpeta al repositorio
+
+git log | git log --oneline (Ambas funciones son lo mismo, sólo que el de la derecha te lo resume en 1 linea)
+
+git status
+
+git commit -m "NOMBRECOMMIT": Se establece un "commit" (Versión de un repositorio) de hasta ese entonces cómo está el repositorio.
+
+git commit -am "CAMBIOS": Actualiza el commit ya establecido anteriormente. Los commits se guardan.
+
+git checkout "IDCOMMIT/RAMA": Vuelve el repositorio al commit del que se establece su ID. El ID del commit a donde queremos volver se encuentra en git log. También vuelve a una rama específica.
+
+git checkout .: Revierte los cambios hechos anteriormente y recientemente.
+
+git config --global user.email "CORREO": Establece el correo del propietario del repositorio
+
+git config --global user.name "NOMBRE": Establece el nombre del propietario del repositorio
+
+git branch -m main | git Branch "NOMBRERAMA": El código de la derecha crea una rama con nombre "NOMBRERAMA" dentro de otra rama.
+
+git Branch "NOMBRERAMA" -d: Elimina la rama de nombre "NOMBRERAMA"
+
+git merge "RAMA": Combina la rama "RAMA" dentro de la otra rama en que estamos trabajando.
+
+git clone URL: Crea un archivo que es el repositorio que proviene de la URL de la página de GitHub
