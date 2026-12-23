@@ -1,0 +1,241 @@
+--Clase 05 ---
+--BD:
+-- Crear base de datos
+CREATE DATABASE EmpresaDB;
+
+-- Usar la base de datos
+USE EmpresaDB;
+
+-- Crear tabla Empleados en SQL Server
+CREATE TABLE Empleados (
+    idEmpleado INT PRIMARY KEY IDENTITY(1,1),  -- ID autoincremental
+    nombre NVARCHAR(50) NOT NULL,
+    apellido NVARCHAR(50) NOT NULL,
+    cargo NVARCHAR(30),
+    salario DECIMAL(10,2),
+    fechaIngreso DATE
+);
+
+INSERT INTO Empleados (nombre, apellido, cargo, salario, fechaIngreso)
+VALUES
+('Ana', 'Pérez', 'Analista', 2500.00, '2023-01-15'),
+('Carlos', 'Ramírez', 'Programador', 3000.00, '2022-11-20'),
+('Lucía', 'Gómez', 'Diseñadora', 2800.00, '2023-03-10'),
+('Jorge', 'Díaz', 'Gerente', 5000.00, '2021-07-01');
+
+-- Ver todos los empleados
+SELECT * FROM Empleados;
+
+-- Ver nombres y cargos
+SELECT nombre, cargo FROM Empleados;
+
+-- Buscar empleados con salario mayor a 3000
+SELECT nombre, apellido, salario
+FROM Empleados
+WHERE salario > 3000;
+
+-- Insertar un empleado con todos los datos
+INSERT INTO Empleados (nombre, apellido, cargo, salario, fechaIngreso)
+VALUES ('María', 'Lopez', 'Asistente', 2200.00, '2024-02-01');
+
+-- Insertar solo algunos campos (el resto puede quedar NULL)
+INSERT INTO Empleados (nombre, apellido, cargo)
+VALUES ('Pedro', 'Martínez', 'Practicante');
+
+-- Insertar varios registros a la vez
+INSERT INTO Empleados (nombre, apellido, cargo, salario, fechaIngreso)
+VALUES
+('Rosa', 'Salazar', 'Secretaria', 2100.00, '2024-04-10'),
+('Luis', 'Torres', 'Contador', 3500.00, '2022-09-15');
+
+-- Cambiar el salario de un empleado específico
+UPDATE Empleados
+SET salario = 3200.00
+WHERE nombre = 'Carlos' AND apellido = 'Ramírez';
+
+-- Aumentar el salario de todos en 10%
+UPDATE Empleados
+SET salario = salario * 1.10;
+
+-- Actualizar el cargo de quienes ganen menos de 2500
+UPDATE Empleados
+SET cargo = 'Auxiliar'
+WHERE salario < 2500;
+
+-- Eliminar un empleado por su ID
+DELETE FROM Empleados
+WHERE idEmpleado = 3;
+
+-- Eliminar empleados con salario menor a 2000
+DELETE FROM Empleados
+WHERE salario < 2000;
+
+-- Eliminar todos los registros (¡precaución!)
+DELETE FROM Empleados;
+
+-- Mostrar todos los empleados
+SELECT * FROM Empleados;
+
+-- Mostrar solo nombres, apellidos y salario
+SELECT nombre, apellido, salario
+FROM Empleados;
+
+-- Mostrar empleados ordenados por fecha de ingreso (más antiguos primero)
+SELECT nombre, apellido, fechaIngreso
+FROM Empleados
+ORDER BY fechaIngreso ASC;
+
+-- Ver todos los registros
+SELECT * FROM Empleados;
+
+-- Ver solo nombre y cargo
+SELECT nombre, cargo
+FROM Empleados;
+
+-- Ver nombres completos con un alias
+SELECT nombre + ' ' + apellido AS NombreCompleto
+FROM Empleados;
+
+-- Empleados con salario mayor a 3000
+SELECT nombre, apellido, salario
+FROM Empleados
+WHERE salario > 3000;
+
+-- Empleados cuyo cargo sea 'Programador'
+SELECT nombre, apellido, cargo
+FROM Empleados
+WHERE cargo = 'Programador';
+
+-- Empleados que ingresaron después del 1 de enero de 2023
+SELECT nombre, apellido, fechaIngreso
+FROM Empleados
+WHERE fechaIngreso > '2023-01-01';
+
+-- Empleados que ingresaron después del 1 de enero de 2023
+SELECT nombre, apellido, fechaIngreso
+FROM Empleados
+WHERE fechaIngreso > '2023-01-01';
+
+-- Ordenar empleados por salario (menor a mayor)
+SELECT nombre, apellido, salario
+FROM Empleados
+ORDER BY salario ASC;
+
+-- Ordenar empleados por fecha de ingreso (más recientes primero)
+SELECT nombre, apellido, fechaIngreso
+FROM Empleados
+ORDER BY fechaIngreso DESC;
+
+-- Ordenar primero por cargo y dentro de cada cargo por nombre
+SELECT nombre, apellido, cargo
+FROM Empleados
+ORDER BY cargo ASC, nombre ASC;
+
+-- Contar todos los empleados
+SELECT COUNT(*) AS TotalEmpleados
+FROM Empleados;
+
+-- Contar cuántos empleados tienen el cargo 'Programador'
+SELECT COUNT(*) AS TotalProgramadores
+FROM Empleados
+WHERE cargo = 'Programador';
+
+-- Contar empleados agrupados por cargo
+SELECT cargo, COUNT(*) AS Cantidad
+FROM Empleados
+GROUP BY cargo;
+
+-- Sumar todos los salarios
+SELECT SUM(salario) AS TotalSalarios
+FROM Empleados;
+
+-- Sumar salarios solo de los Analistas
+SELECT SUM(salario) AS TotalAnalistas
+FROM Empleados
+WHERE cargo = 'Analista';
+
+-- Sumar salarios agrupados por cargo
+SELECT cargo, SUM(salario) AS SumaSalarios
+FROM Empleados
+GROUP BY cargo;
+
+-- Promedio de todos los salarios
+SELECT AVG(salario) AS PromedioSalario
+FROM Empleados;
+
+-- Promedio de salario de los Diseñadores
+SELECT AVG(salario) AS PromedioDiseñadores
+FROM Empleados
+WHERE cargo = 'Diseñadora';
+
+-- Promedio de salario agrupado por cargo
+SELECT cargo, AVG(salario) AS PromedioPorCargo
+FROM Empleados
+GROUP BY cargo;
+
+-- Salario más bajo y más alto
+SELECT MIN(salario) AS SalarioMinimo, MAX(salario) AS SalarioMaximo
+FROM Empleados;
+
+-- Fecha de ingreso más antigua y más reciente
+SELECT MIN(fechaIngreso) AS PrimerIngreso, MAX(fechaIngreso) AS UltimoIngreso
+FROM Empleados;
+
+-- Salario mínimo y máximo agrupado por cargo
+SELECT cargo, MIN(salario) AS Minimo, MAX(salario) AS Maximo
+FROM Empleados
+GROUP BY cargo;
+
+--funciones
+    -- Promedio de precios de todos los productos
+SELECT AVG(UnitPrice) AS PrecioPromedio
+FROM Northwind.dbo.Products;
+
+-- Precio mínimo y máximo de los productos
+SELECT MIN(UnitPrice) AS PrecioMinimo, MAX(UnitPrice) AS PrecioMaximo
+FROM Northwind.dbo.Products;
+
+-- Número total de productos por categoría
+SELECT CategoryID, COUNT(*) AS TotalProductos
+FROM Northwind.dbo.Products
+GROUP BY CategoryID;
+
+-- Precio redondeado al entero más cercano
+SELECT ProductID, ProductName, UnitPrice, ROUND(UnitPrice,0) AS PrecioRedondeado
+FROM Northwind.dbo.Products;
+
+-- Calcular el doble del stock
+SELECT ProductID, ProductName, UnitsInStock, UnitsInStock*2 AS StockDuplicado
+FROM Northwind.dbo.Products;
+
+-- Incrementar el precio en 10%
+SELECT ProductID, ProductName, UnitPrice, UnitPrice*1.10 AS PrecioConAumento
+FROM Northwind.dbo.Products;
+
+-- 1) Productos cuyo nombre empieza por 'Ch'
+SELECT ProductID, ProductName
+FROM Northwind.dbo.Products
+WHERE ProductName LIKE 'Ch%';
+
+-- 2) Productos cuyo nombre contiene la palabra 'mix' (cualquier posición)
+SELECT ProductID, ProductName
+FROM Northwind.dbo.Products
+WHERE ProductName LIKE '%mix%';
+
+-- 3) Productos cuya descripción de empaque (QuantityPerUnit) menciona 'bottle' o 'bottles'
+SELECT ProductID, ProductName, QuantityPerUnit
+FROM Northwind.dbo.Products
+WHERE QuantityPerUnit LIKE '%bottle%';
+
+-- 1) Productos que están discontinuados O que no tienen stock
+SELECT ProductID, ProductName, Discontinued, UnitsInStock
+FROM Northwind.dbo.Products
+WHERE Discontinued = 1 OR UnitsInStock = 0;
+
+-- Productos con precio mayor a 50 O stock menor que 10
+SELECT ProductID, ProductName, UnitPrice, UnitsInStock
+FROM Northwind.dbo.Products
+WHERE UnitPrice > 50 OR UnitsInStock < 10;
+
+-- Productos que pertenecen a la categoría 1 O a la categoría 2
+SELECT 
