@@ -1,0 +1,122 @@
+%% Hallar el primer elemento de la lista:
+%****************************************
+%1. primer([X,martes,miercoles,jueves],lunes).
+%2. primer([X,Y],lunes).
+%3. primer(X,lunes).
+
+
+%Regla:
+%------
+primer([X|_],X).
+
+%Consultas:
+%-----------
+%?-primer([lunes,martes, miercoles,jueves],X).
+%?-primer([X,Y],lunes).
+%?-primer(X,lunes).
+
+%Pertenencia con"pertenece" y "member":
+% ****************************************
+%1. ¿Es c un elemeno de [a,b,c,d]?
+%2. ¿Cuáles son los elementos de [a,b,a]?
+%3. ¿Cuáles son los elementos comunes de [a,b,c] y [d,c,b]?
+
+%Solución:
+
+%Regla:
+%-------
+pertenece(X,[X|_]).
+pertenece(X,[_|L]) :-pertenece(X,L).
+
+%pertenece(X,[X|L]).
+%pertenece(X,[Y|L]) :- pertenece(X,L).
+
+%Consultas de las preguntas:
+%---------------------------
+%
+%1
+%--
+%?- member(c,[a,b,c,d]).
+%?- pertenece(c,[a,b,c,d]).
+
+
+%2
+%--
+%?- member(X,[a,b,a]).
+%?- pertenece(X,[a,b,a]).
+
+%3
+%--
+%?- member(X,[a,b,c]),member(X,[d,c,b]).
+%?- pertenece(X,[a,b,c]),pertenece(X,[d,c,b]).
+
+
+%Lista de N veces el número N
+%******************************
+lista(N,L):- lista_aux(N,N,L).
+lista_aux(_,0,[]).
+lista_aux(N,M,[N|L]):-M>0, M1 is M-1,
+    lista_aux(N,M1,L).
+
+%Consultas:
+%------------
+%?- lista(5,L).
+%?- lista_aux(3,2,L).
+%?- lista_aux([1,2,3],3,Yss).
+%
+%Generación de lista de números
+%*******************************
+%Regla:
+%-------
+lista_de_números(N,N,[N]).
+lista_de_números(N,M,[N|L]) :-N < M, N1 is N+1,
+    lista_de_números(N1,M,L).
+
+%Consultas:
+%----------
+%?- lista_de_números(2,8,L).
+%?- lista_de_números(5,2,L).
+%?- numlist(2,8,L).
+%?- numlist(5,2,L).
+%
+%Concatenación de listas:
+%************************
+conc([],L,L).
+conc([X|L1],L2,[X|L3]) :- conc(L1,L2,L3).
+
+ %¿Qué listas hay que concatenar para obtener [a,b]?
+ %¿Es [b,c] una sublista de [a,b,c,d]?
+ %¿Qué lista hay que añadir a la lista [a,b] para obtener [a,b,e,f,g]?
+
+%Consultas:
+%----------
+%?- conc(L1,L2,[a,b]).
+%?- conc(_,[b,c|_],[a,b,c,d]).
+%?- conc([a,b],L,[a,b,e,f,g]).
+%%%%?-conc(L,[e,f,g],[a,b,e,f,g]).
+%?- append(L1,L2,[a,b]).
+%?-
+%
+%Máximo de una lista de números
+%*******************************
+%Regla:
+%-------
+max_lista([X],X).
+max_lista([X1,X2|L],Y) :- X3 is max(X1,X2), max_lista([X3|L],Y).
+
+%Consulta:
+%---------
+%?- max_lista([5,25,35,45],X).
+
+%Suma de los elementos de una lista
+%***********************************
+%Regla:
+%------
+suma_lista([],0).
+suma_lista([X|L],Y) :- suma_lista(L,Y1), Y is X+Y1.
+
+%Consulta:
+%---------
+%suma_lista([1,3,5],X).
+%sumlist([1,3,5],X).
+%

@@ -1,0 +1,98 @@
+% Manejo de Listas:
+%------------------
+
+% Toda lista está compuesta de dos elementos: Cabeza y Cuerpo
+% Se pueden generar listas dentro de otras listas siguiendo el mismo patrón de Cabeza y cuerpo.
+% Podemos juntar listar, eliminar algún elemento particular de la lista.
+%
+
+% Ejemplos básicos:
+%-------------------
+listar(L):- Cabeza=a, Cola=[b,7,9], L=[Cabeza|Cola]. % unir cabeza seguido de cola
+listar(L):- Cabeza=a, Cola=[b,c,[1,3,5],7,9], L=[0,Cabeza|Cola]. % podemos seguir sumando elementos
+
+% Consultas:
+?- listar(L).
+L= [a,b,3,4,5]
+
+% Se tiene una lista y se desea conocer los elementos de esta.
+%-------------------------------------------------------------
+damecabeza([C|L],C). % Me de cabeza de la lista
+damecola([C|L],L).  % Me de cola de la lista, como si se eliminara el primer elemento de la lista
+
+% Consultas:
+?- damecabeza([a,b,c,7,9],Cabeza). 
+Cabeza=a
+?- damecola([a,b,c,7,9],Cola). 
+Cola=[b,c,7,9]
+
+
+%Eliminar más de un elemento
+%----------------------------
+damerestante([E1,E2|L],L).
+
+% Consultas:
+?- damerestante([a,b,c,7,9],L).
+L = [c, 7, 9]
+
+damerestante([_,_|L],L). % declarando como función anónima
+% Consultas:
+?- damerestante([a,b,c,7,9],L).
+L = [c, 7, 9]
+
+% Extrapolando
+%--------------
+esamigo(juan,raul). % 1
+esamigo(raul,mario).
+esamigo(juan,mario). % 2
+
+esamigo(juan,[raul,mario]). % unimos 1 y 2 como una lista
+esamigo(raul,[mario,rosa,diana]). % sumar elementos en lista
+
+% Consultas:
+?- esamigo(juan,X).
+X = [raul, mario].
+?- esamigo(juan,L). % en una lista
+L = [raul, mario].
+
+esamigo(juan,raul). 
+esamigo(raul,mario).
+esamigo(juan,mario). 
+mejoramigo(M,A):- esamigo(M,A), !. % quien es el mejor amigo. corte !, no más mejor amigo
+
+% Consultas:
+mejoramigo(juan,Amigo).
+
+progenitor(juan,raul).
+progenitor(raul,mario).
+progenitor(juan,mario).
+primerHijo(P,Hijo):- progenitor(P,Hijo),!. % quien es el primer hijo. corte !, no más mejor hijo.
+
+% Consultas:
+primerHijo(juan,H).
+
+esamigo(juan,[raul,mario]). 
+esamigo(raul,[mario,rosa,diana]).
+primerHijo(P,Hijo):- progenitor(P,[Hijo|_]),!. % no interesa la cola de la lista, variable anónima
+
+% Consultas:
+primerHijo(juan,H).
+
+% Buscando un elemento dentro de una lista
+
+
+año(semestre1,[enero,febrero,marzo,abril,mayo,junio]).
+año(semestre2,[julio,agosto,setiembre,octubre,noviembre,diciembre]).
+
+%semestre, mes
+
+%regla:
+contiene(Semestre,Mes):- año(Semestre,Meses), buscar(Mes,Meses).
+buscar(Mes,[]) :-!, fail.
+buscar(Mes,[Mes|L]):-!, true.
+buscar(Mes,[C|L]):- buscar(Mes,L).
+
+%consultas:
+?- contiene(semestre1,marzo).
+?- contiene(semestre1,octubre).
+?- contiene(semestre2,julio).

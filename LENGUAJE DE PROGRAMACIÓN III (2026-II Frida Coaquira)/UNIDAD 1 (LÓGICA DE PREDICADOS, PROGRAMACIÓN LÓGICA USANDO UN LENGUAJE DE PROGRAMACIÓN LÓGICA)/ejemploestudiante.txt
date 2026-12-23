@@ -1,0 +1,21 @@
+estudiante(ana, estadistica).
+estudiante(juan, informatica).
+estudiante(pedro, estadistica).
+estudiante(maria, informatica).
+
+nota(ana, 18).
+nota(juan, 12).
+nota(pedro, 8).
+nota(maria, 15).
+
+aprobado(Estudiante) :-
+    nota(Estudiante, Nota),
+    Nota >= 11.
+
+estadistica_aprobado(Estudiante) :-
+    estudiante(Estudiante, estadistica),
+    aprobado(Estudiante).
+
+?- estadistica_aprobado(X).
+
+
